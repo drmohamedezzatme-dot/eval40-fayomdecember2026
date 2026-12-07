@@ -1,0 +1,3899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>استمارة تقييم الـ 40</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-light: #e6f0fa;
+      --accent: #00897b;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3ee;
+      --yes: #16a34a;
+      --yes-bg: #dcfce7;
+      --no: #dc2626;
+      --no-bg: #fee2e2;
+      --na: #334155;
+      --na-bg: #e2e8f0;
+      --black-badge: #111827;
+      --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 110px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      box-shadow: 0 4px 14px rgba(9, 50, 86, 0.2);
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .header-title p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--yes);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    /* Meta Form Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Quick Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Domain Accordion */
+    .domain-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .domain-header {
+      background: linear-gradient(90deg, #f8fbff 0%, #eef5fc 100%);
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .domain-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .domain-num {
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .domain-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+
+    .domain-badge {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .domain-body {
+      padding: 6px 14px 14px;
+    }
+
+    .domain-card.collapsed .domain-body {
+      display: none;
+    }
+
+    /* Item Row */
+    .item-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row.black-item {
+      background: #f8fafc;
+      margin: 6px -8px;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #1e293b;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .item-idx {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .na-tag {
+      background: var(--black-badge);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Choice Buttons */
+    .choice-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 85px;
+      max-width: 150px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .choice-btn.selected-yes {
+      background: var(--yes);
+      border-color: var(--yes);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    }
+
+    .choice-btn.selected-no {
+      background: var(--no);
+      border-color: var(--no);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+    }
+
+    .choice-btn.selected-na {
+      background: var(--black-badge);
+      border-color: var(--black-badge);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+    }
+
+    /* Sticky Bottom Score Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px;
+      z-index: 100;
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stat-val.yes { color: var(--yes); }
+    .stat-val.no { color: var(--no); }
+    .stat-val.na { color: var(--na); }
+    .stat-val.pct { color: var(--primary); font-size: 1.25rem; }
+
+    .sticky-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Records Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .badge-score {
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-block;
+    }
+
+    .score-high { background: var(--yes-bg); color: var(--yes); }
+    .score-mid { background: #fef3c7; color: #b45309; }
+    .score-low { background: var(--no-bg); color: var(--no); }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Negatives / Observations Section */
+    .negatives-card {
+      border-top: 4px solid #b45309;
+      margin-top: 20px;
+    }
+    .negatives-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #fcd34d;
+    }
+    .neg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    .neg-table th {
+      background: #dbeafe;
+      color: #0f172a;
+      border: 1.5px solid #94a3b8;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .neg-table td {
+      border: 1.5px solid #cbd5e1;
+      padding: 6px;
+      vertical-align: top;
+      background: #fff;
+    }
+    .neg-input, .neg-textarea {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .neg-input:focus, .neg-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .neg-textarea {
+      min-height: 62px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .neg-del-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .neg-del-btn:hover {
+      background: #fecaca;
+    }
+
+    .form-control[readonly], .neg-input[readonly] {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      cursor: not-allowed;
+      border-color: #cbd5e1;
+    }
+    .neg-select {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #f8fafc;
+    }
+    .neg-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .neg-photo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .neg-photo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border: 1.5px dashed #60a5fa;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+    .neg-photo-btn:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+    .neg-photo-preview-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .neg-photo-thumb {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      cursor: zoom-in;
+      display: block;
+    }
+    .neg-photo-remove {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+
+    /* Lightbox modal for full image view */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .img-modal img {
+      max-width: 95%;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .img-modal-close {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: #fff;
+      color: #0f172a;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Supervisor PIN Modal */
+    .pin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pin-modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(9, 50, 86, 0.32);
+      border: 1.5px solid var(--border);
+      animation: pinPop 0.18s ease-out;
+    }
+    @keyframes pinPop {
+      from { transform: scale(0.93); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .pin-icon-badge {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .pin-modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .pin-modal-box p {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .pin-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 10px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-family: inherit;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .pin-error {
+      color: var(--no);
+      background: var(--no-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .pin-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .pin-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+    .pin-change-link {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .pin-change-link button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Reports & Aggregation Tab Styles */
+    .rep-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .rep-subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .rep-subtab-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rep-subtab-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .district-report-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .district-report-header {
+      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .district-report-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    .district-report-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rep-chip {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .district-report-body {
+      padding: 14px 16px;
+    }
+    .domain-mini-table th, .domain-mini-table td {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      white-space: normal;
+    }
+    .facility-no-box {
+      background: #fffafa;
+      border: 1px solid #fecaca;
+      border-right: 4px solid var(--no);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .facility-no-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #991b1b;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .no-item-list {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .no-item-list li {
+      margin-bottom: 4px;
+    }
+    .no-item-dom {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--primary-light);
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 4px;
+    }
+    .rep-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid #94a3b8;
+      cursor: zoom-in;
+    }
+    .rep-neg-table th, .rep-neg-table td {
+      white-space: normal;
+      font-size: 0.84rem;
+      padding: 8px;
+    }
+
+    /* District Ranking & Charts Section */
+    .rep-bottom-charts-section {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--border);
+    }
+    .rep-section-banner {
+      background: linear-gradient(90deg, #eef5fc 0%, #f8fbff 100%);
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rep-section-banner h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .rank-table th, .rank-table td {
+      text-align: center;
+      white-space: normal;
+      font-size: 0.85rem;
+      padding: 9px 10px;
+    }
+    .rank-table th:nth-child(2), .rank-table td:nth-child(2) {
+      text-align: right;
+    }
+    .rank-medal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .rank-1 { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
+    .rank-2 { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+    .rank-3 { background: #fed7aa; color: #9a3412; border: 1px solid #fb923c; }
+    .rank-other { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .chart-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    .item-charts-domain-block {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .item-charts-domain-head {
+      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .item-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      padding: 14px;
+    }
+    .item-chart-box {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-chart-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .item-chart-canvas-wrap {
+      position: relative;
+      height: 185px;
+      width: 100%;
+    }
+    .detail-pct-table th, .detail-pct-table td {
+      font-size: 0.8rem;
+      padding: 7px 8px;
+      text-align: center;
+      white-space: normal;
+    }
+    .detail-pct-table th:nth-child(2), .detail-pct-table td:nth-child(2) {
+      text-align: right;
+    }
+
+    /* v15 additions */
+    .progress-track { height: 5px; background: #e2e8f0; border-radius: 4px; overflow: hidden; max-width: 960px; margin: 0 auto 8px; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--yes)); transition: width .25s ease; }
+    @keyframes rowFlash { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,76,129,0); } 30% { box-shadow: 0 0 0 4px rgba(15,76,129,.35); } }
+    .item-row.flash { animation: rowFlash 1.4s ease; border-radius: 10px; }
+    .badge-incomplete { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 800; margin-right: 6px; white-space: nowrap; }
+    .chart-offline-note { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 10px; padding: 9px 12px; font-size: 0.84rem; font-weight: 700; margin-bottom: 12px; }
+    .records-hint { font-size: 0.8rem; color: var(--muted); margin: -4px 0 12px; }
+
+    
+    /* Cloud Sync Status Bar */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sync-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #94a3b8;
+    }
+    .sync-dot.online { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .sync-dot.syncing { background: #facc15; animation: pulseDot 1s infinite; }
+    .sync-dot.offline { background: #f87171; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pending-badge {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-right: 4px;
+    }
+
+    /* Print Styles */
+    @media print {
+      .app-header .header-actions, .nav-tabs, .filter-bar, .sticky-bar, .no-print, .pin-modal {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      .card, .domain-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      .domain-card.collapsed .domain-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+  <div id="imgModal" class="img-modal hidden" onclick="closeImgModal()">
+    <button type="button" class="img-modal-close" onclick="closeImgModal()">✕</button>
+    <img id="imgModalTarget" src="" alt="صورة السلبية" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- Supervisor PIN Modal -->
+  <div id="supervisorPinModal" class="pin-modal hidden" onclick="closeSupervisorPinModal()">
+    <div class="pin-modal-box" onclick="event.stopPropagation()">
+      <div class="pin-icon-badge">🔒</div>
+      <h3 id="pinModalTitle">دخول المشرف فقط</h3>
+      <p id="pinModalDesc">أدخل الرقم السري المكون من 6 أرقام للوصول إلى السجلات المحفوظة والتقارير</p>
+      <input type="password" id="supervisorPinInput" class="pin-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="••••••" autocomplete="off" />
+      <div id="supervisorPinError" class="pin-error">⚠️ الرقم السري غير صحيح، حاول مرة أخرى</div>
+      <div class="pin-actions">
+        <button type="button" id="pinSubmitBtn" class="btn btn-primary" onclick="verifySupervisorPin()">دخول</button>
+        <button type="button" class="btn btn-outline" onclick="closeSupervisorPinModal()">إلغاء</button>
+      </div>
+      <div class="pin-change-link" id="pinChangeWrap">
+        <button type="button" onclick="openChangePinMode()">تغيير الرقم السري للمشرف</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>📋 استمارة تقييم الـ 40</h1>
+        <p>استمارة المرور الإشرافي على منشآت الرعاية الأولية (43 بنداً / 8 محاور)</p>
+      </div>
+      <div class="header-actions" style="align-items:center;">
+        <button type="button" id="syncStatusBtn" class="sync-pill" onclick="syncWithCloud(true)" title="اضغط للمزامنة الفورية مع Google Sheets">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncStatusText">جاري الاتصال...</span>
+        </button>
+        <button type="button" class="btn btn-light" onclick="newEvaluation()">+ استمارة جديدة</button>
+        <button type="button" class="btn btn-light" onclick="window.print()">🖨️ طباعة / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button type="button" id="tabFormBtn" class="tab-btn active" onclick="switchTab('form')">📝 تسجيل مرور جديد</button>
+      <button type="button" id="tabRecordsBtn" class="tab-btn" onclick="switchTab('records')"><span id="lockIconRecords">🔒</span> السجلات المحفوظة (<span id="savedCount">0</span>)</button>
+      <button type="button" id="tabReportsBtn" class="tab-btn" onclick="switchTab('reports')"><span id="lockIconReports">🔒</span> التقارير والتجميع</button>
+    </div>
+
+    <!-- FORM VIEW -->
+    <div id="formView">
+      <!-- Basic Info Card -->
+      <section class="card">
+        <h2 class="card-title">
+          <span>بيانات المنشأة والمرور</span>
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">* البنود المظللة بالأسود تدعم (NA)</span>
+        </h2>
+        <div class="meta-grid">
+          <div class="form-group">
+            <label>م (مسلسل تلقائي)</label>
+            <input type="text" id="f_serial" class="form-control" readonly title="يتم ترقيمه تلقائياً حسب تسلسل التسجيل" />
+          </div>
+          <div class="form-group">
+            <label>المحافظة</label>
+            <input type="text" id="f_gov" class="form-control" value="الفيوم" readonly />
+          </div>
+          <div class="form-group">
+            <label>المنطقة الطبية / الإدارة الصحية</label>
+            <select id="f_district" class="form-control" onchange="onDistrictChange()">
+              <option value="">-- اختر الإدارة الصحية --</option>
+              <option value="مركز الفيوم">مركز الفيوم</option>
+              <option value="بندر الفيوم">بندر الفيوم</option>
+              <option value="طاميه">طاميه</option>
+              <option value="ابشواي">ابشواي</option>
+              <option value="يوسف الصديق">يوسف الصديق</option>
+              <option value="اطسا">اطسا</option>
+              <option value="سنورس">سنورس</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>إسم المنشأة الصحية</label>
+            <select id="f_facility" class="form-control" onchange="onFacilityChange()">
+              <option value="">-- اختر الإدارة أولاً --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نوع المنشأة</label>
+            <select id="f_type" class="form-control">
+              <option value="وحدة صحية">وحدة صحية</option>
+              <option value="مركز طبي">مركز طبي</option>
+              <option value="رعاية طفل">رعاية طفل</option>
+              <option value="عيادة حي">عيادة حي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>تاريخ المرور</label>
+            <input type="date" id="f_date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>اسم القائم بالمرور (المُقيِّم)</label>
+            <input type="text" id="f_evaluator" class="form-control" placeholder="د. ..." />
+          </div>
+          <div class="form-group">
+            <label>ملاحظات عامة على المرور</label>
+            <input type="text" id="f_notes" class="form-control" placeholder="أي ملاحظات إضافية..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Bulk Helpers -->
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button type="button" class="pill active" onclick="setFilter('all', this)">الكل (43)</button>
+          <button type="button" class="pill" onclick="setFilter('unanswered', this)">لم يُجب (<span id="cntUnanswered">43</span>)</button>
+          <button type="button" class="pill" onclick="setFilter('no', this)">لم يتم (<span id="cntNo">0</span>)</button>
+          <button type="button" class="pill" onclick="setFilter('na_allowed', this)">بنود NA فقط (4)</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="goToNextUnanswered()">⏭ أول بند لم يُجب</button>
+          <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllDomains(false)">طي الكل</button>
+          <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleAllDomains(true)">فتح الكل</button>
+        </div>
+      </div>
+
+      <!-- Domains Container -->
+      <div id="domainsContainer"></div>
+
+      <!-- Independent Supervision Negatives Section -->
+      <section class="card negatives-card" id="negativesSection">
+        <h2 class="card-title" style="flex-wrap:wrap; gap:8px;">
+          <span>📌 أبرز سلبيات المرور والتوصيات</span>
+          <span class="negatives-badge">بند مستقل • لا يدخل في حساب نسبة تقييم الـ 40%</span>
+        </h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.82rem; color:var(--muted);">اسم الإدارة والوحدة يسمّع تلقائياً من اختيارك بالأعلى (غير قابل للتعديل اليدوي)، اختر القسم واكتب السلبية ويمكنك إرفاق صورة اختيارية من الكاميرا أو الجهاز.</span>
+          <button type="button" class="btn btn-primary no-print" style="padding:6px 12px; font-size:0.82rem;" onclick="addNegativeRow()">+ إضافة سلبية أخرى</button>
+        </div>
+        <div class="table-wrap">
+          <table class="neg-table">
+            <thead>
+              <tr>
+                <th style="width:10%;">الإدارة</th>
+                <th style="width:11%;">الوحدة</th>
+                <th style="width:14%;">القسم</th>
+                <th style="width:18%;">السلبيات</th>
+                <th style="width:10%;">صورة قبل (اختياري)</th>
+                <th style="width:16%;">التوصية / الإجراء المتخذ</th>
+                <th style="width:8%;">هل تم تلافي السلبية؟</th>
+                <th style="width:10%;">صورة بعد (اختياري)</th>
+                <th class="no-print" style="width:3%;">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="negativesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- REPORTS & AGGREGATION VIEW -->
+    <div id="reportsView" class="hidden">
+      <section class="card">
+        <h2 class="card-title">
+          <span>📊 التقارير والتجميع حسب الإدارة الصحية والوحدات</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+            <button type="button" class="btn btn-outline" onclick="exportReportsSummaryCSV()">📥 تصدير تقييم الإدارات CSV</button>
+            <button type="button" class="btn btn-outline" onclick="exportNoItemsCSV()">❌ تصدير البنود التي لم يتم CSV</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ طباعة التقرير</button>
+            <button type="button" class="btn btn-danger" onclick="lockSupervisorSession()" title="قفل السجلات والتقارير مجدداً">🔒 قفل التبويب</button>
+          </div>
+        </h2>
+
+        <div class="rep-filter-bar no-print">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="repDistrictFilter" style="font-size:0.84rem; font-weight:700; color:var(--primary-dark);">تصفية حسب الإدارة:</label>
+            <select id="repDistrictFilter" class="form-control" style="width:auto; min-width:190px;" onchange="renderReports()">
+              <option value="ALL">جميع الإدارات الصحية (7)</option>
+              <option value="مركز الفيوم">مركز الفيوم</option>
+              <option value="بندر الفيوم">بندر الفيوم</option>
+              <option value="طاميه">طاميه</option>
+              <option value="ابشواي">ابشواي</option>
+              <option value="يوسف الصديق">يوسف الصديق</option>
+              <option value="اطسا">اطسا</option>
+              <option value="سنورس">سنورس</option>
+            </select>
+          </div>
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:700; color:var(--primary-dark); cursor:pointer;">
+            <input type="checkbox" id="repCompleteOnly" onchange="renderReports()" /> استبعاد الاستمارات الناقصة
+          </label>
+          <span id="repRecordsSummaryBadge" style="font-size:0.82rem; font-weight:700; color:var(--muted);"></span>
+        </div>
+
+        <div class="rep-subtabs no-print">
+          <button type="button" id="subtabEvalBtn" class="rep-subtab-btn active" onclick="setReportSubtab('eval')">🏥 تقييم كل إدارة على حدة + ترتيب الإدارات</button>
+          <button type="button" id="subtabItemsChartsBtn" class="rep-subtab-btn" onclick="setReportSubtab('items_charts')">📊 رسوم بيانية ونسب تفصيلية لكل بند (43 بند)</button>
+          <button type="button" id="subtabNoBtn" class="rep-subtab-btn" onclick="setReportSubtab('no_items')">❌ البنود التي (لم يتم) بكل إدارة ووحداتها</button>
+          <button type="button" id="subtabNegBtn" class="rep-subtab-btn" onclick="setReportSubtab('negatives')">📌 أبرز السلبيات والتوصيات</button>
+        </div>
+
+        <div id="reportsContentArea"></div>
+      </section>
+    </div>
+
+    <!-- RECORDS VIEW -->
+    <div id="recordsView" class="hidden">
+      <section class="card">
+        <h2 class="card-title">
+          <span>سجل الاستمارات المحفوظة على الجهاز</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="exportBackupJSON()" title="نسخة كاملة بالصور، تصلح للاسترجاع أو النقل لجهاز آخر">💾 نسخة احتياطية (JSON)</button>
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('importFileInput').click()" title="يدمج الاستمارات الجديدة ولا يحذف الموجود">📂 استيراد ودمج (JSON)</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" multiple style="display:none" onchange="importBackupFiles(this)" />
+            <button type="button" class="btn btn-success" onclick="exportAllCSV()">📥 تصدير التقييمات CSV</button>
+            <button type="button" class="btn btn-outline" onclick="exportNegativesCSV()">📋 تصدير جدول السلبيات CSV</button>
+            <button type="button" class="btn btn-danger" onclick="clearAllRecords()">🗑️ مسح السجل</button>
+            <button type="button" class="btn btn-outline" onclick="lockSupervisorSession()" title="قفل السجلات والتقارير مجدداً">🔒 قفل</button>
+          </div>
+        </h2>
+        <div class="records-hint no-print">☁️ السجل مربوط تلقائياً بـ Google Sheets: أي استمارة يتم حفظها من أي جهاز تظهر هنا وتُحدّث تلقائياً كل 30 ثانية.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>التاريخ</th>
+                <th>الإدارة الصحية</th>
+                <th>المنشأة</th>
+                <th>النوع</th>
+                <th>تم</th>
+                <th>لم يتم</th>
+                <th>NA</th>
+                <th>الإجمالي (تم %)</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Sticky Footer Summary -->
+  <div id="stickyBar" class="sticky-bar">
+    <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+    <div class="sticky-inner">
+      <div class="score-stats">
+        <div class="stat-box">
+          <span class="stat-label">الإجمالي (تم)</span>
+          <span id="statPct" class="stat-val pct">0.00%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">تم</span>
+          <span id="statYes" class="stat-val yes">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">لم يتم</span>
+          <span id="statNo" class="stat-val no">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">NA</span>
+          <span id="statNa" class="stat-val na">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">المُجاب</span>
+          <span id="statAnswered" class="stat-val">0 / 43</span>
+        </div>
+      </div>
+      <div class="sticky-actions">
+        <button type="button" class="btn btn-outline" onclick="exportCurrentCSV()">تصدير CSV</button>
+        <button type="button" class="btn btn-outline" onclick="exportCurrentJSON()" title="يحفظ الاستمارة ثم ينزّل ملف JSON فيه كل شيء بما فيه الصور (لإرساله للمشرف)">📤 حفظ وتصدير JSON</button>
+        <button type="button" class="btn btn-primary" onclick="saveCurrentRecord()">💾 حفظ الاستمارة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DOMAINS = [
+      {
+        title: "تعزيز القوى البشرية بمنشآت الرعاية الأولية من خلال استكمال التخصصات الطبية المطلوبة",
+        items: [
+          { id: "q_1", col: "F", text: "التأكد من تغطية جميع التخصصات بالقوة البشرية طبقا للخدمات المتوفرة داخل المنشأة والتردد العام على المنشأة", allowNA: false },
+          { id: "q_2", col: "G", text: "تجهيز ملف ببيانات العاملين بالوحدة بالتخصص والشهادات والدورات التدريبية", allowNA: false },
+          { id: "q_3", col: "H", text: "التنسيق لتوفير التخصصات المطلوبة", allowNA: true },
+          { id: "q_4", col: "I", text: "حصر التدريبات التي تمت لكل العاملين", allowNA: false },
+          { id: "q_5", col: "J", text: "استكمال التدريب الإكلينيكي لكل العاملين كل في مجال تخصصه", allowNA: false }
+        ]
+      },
+      {
+        title: "تحسين مستوى رضا المنتفعين عن الخدمات الصحية المقدمة بمنشآت الرعاية الأولية",
+        items: [
+          { id: "q_6", col: "K", text: "وجود مسئول مدرب علي رضاء المنتفعين بالمنشأة", allowNA: false },
+          { id: "q_7", col: "L", text: "تفعيل استبيانات رضا المرضى خلال الشهر السابق", allowNA: false },
+          { id: "q_8", col: "M", text: "إنشاء آلية واضحة لتلقي الشكاوى والاستجابة لها", allowNA: false },
+          { id: "q_9", col: "N", text: "رضاء المنتفعين بنسبة لا تقل عن 85% عن الشهر السابق", allowNA: false }
+        ]
+      },
+      {
+        title: "الحفاظ على بيئة عمل امنة والمظهر العام",
+        items: [
+          { id: "q_10", col: "O", text: "المظهر العام للوحدة (نظافة المنشأة)", allowNA: false },
+          { id: "q_11", col: "P", text: "نظافة فناء المنشأة و زراعته", allowNA: true },
+          { id: "q_12", col: "Q", text: "سور المبني نظافته وطلاءه", allowNA: false },
+          { id: "q_13", col: "R", text: "اماكن انتظار والمظلات للمرضى داخل وخارج الوحدة", allowNA: false },
+          { id: "q_14", col: "S", text: "نظافة الاماكن المحيطة بالوحدة بالتعاون مع المحليات", allowNA: false },
+          { id: "q_15", col: "T", text: "ترتيب الغرف ونظافة وسلامة الأثاث", allowNA: false },
+          { id: "q_16", col: "U", text: "والاهتمام بالسجلات وكيفية وضعها ونظافتها", allowNA: false },
+          { id: "q_17", col: "V", text: "اسماء الغرف: الإهتمام بوضع الاسماء وتوضح بشكل جذاب الخدمات المقدمة بكل غرفة حسب النموذج الذي سيتم ارساله للمحافظات", allowNA: false },
+          { id: "q_18", col: "W", text: "حصر الأجهزة المعطلة وإصلاحها على الفور", allowNA: false },
+          { id: "q_19", col: "X", text: "توفير خدمات الأمن والنظافة في المنشآت (النظافه )", allowNA: false },
+          { id: "q_20", col: "Y", text: "الإلتزام بمعايير مكافحة العدوى والسلامة والصحة المهنية", allowNA: false },
+          { id: "q_21", col: "Z", text: "رفع كفائة مرافق المياة والكهرباء والصرف الصحى", allowNA: false },
+          { id: "q_22", col: "AA", text: "نظافة السلالم والتأكد من عدم وجود اى كسور او مشاكل تؤثر على سلامة المرضى", allowNA: false },
+          { id: "q_23", col: "AB", text: "تجهير السكن بشكل لائق وتوفير الإمكانيات االلازمة لذلك ليلائم احتياجات الأطباء والتمريض", allowNA: true }
+        ]
+      },
+      {
+        title: "خط السير",
+        items: [
+          { id: "q_24", col: "AC", text: "توضيح خط السير لكل خدمة وعيادة بالمنشأة من خلال اعلان (سهم) توضيحي", allowNA: false },
+          { id: "q_25", col: "AD", text: "وجود وسيلة لترتيب المنتفعين حسب ميعاد الحضور للوحدة", allowNA: false },
+          { id: "q_26", col: "AE", text: "توضيح الخدمات المقدمة لكل منتفعة حسب السن لتشمل التوعية والمبادرات والخدمات الصحية", allowNA: false }
+        ]
+      },
+      {
+        title: "المخازن",
+        items: [
+          { id: "q_27", col: "AF", text: "إعادة ترتيب وتنظيف المخازن", allowNA: false },
+          { id: "q_28", col: "AG", text: "تفعيل كارت تعريف على كل محتويات المخزن", allowNA: false },
+          { id: "q_29", col: "AH", text: "حصر الكهنة والعمل على التخلص منها بالطرق الإدارية السليمة وإعادة توزيع الرواكد", allowNA: false },
+          { id: "q_30", col: "AI", text: "أعادة توزيع محتويات المخازن الزائدة عن الإحتياج لمنشأت أخرى تكون بحاجة لها وإعادة استخدامها", allowNA: false }
+        ]
+      },
+      {
+        title: "التوعية والإعلان عن خدمات منشأت الرعاية الأولية",
+        items: [
+          { id: "q_31", col: "AJ", text: "تفعييل الإعلان والتثقييف الميدانى خارج المنشأت وليس بداخلها فقط", allowNA: false },
+          { id: "q_32", col: "AK", text: "التأكد من وجود شاشة عرض في منطقة انتظار المترددات وتعرض عليها المواد التثقيفية", allowNA: false },
+          { id: "q_33", col: "AL", text: "الإعلان عن توفير خدمة العيادات التخصصية", allowNA: true },
+          { id: "q_34", col: "AM", text: "وجود جدول العيادات والخدمات المختلفة في جميع منشآت الرعاية الاولية", allowNA: false }
+        ]
+      },
+      {
+        title: "رفع مستوى الانضباط الإداري",
+        items: [
+          { id: "q_35", col: "AN", text: "تفعيل الانضباط الإداري / موقف أجهزة البصمة بمنشآت الرعاية الأساسية (تركيب / تفعيل / طباعة البرنت)", allowNA: false },
+          { id: "q_36", col: "AO", text: "التزام فريق العمل من الأطباء والتمريض بكارت التعريف والزى الرسمى (ونظافتة)", allowNA: false },
+          { id: "q_37", col: "AP", text: "تنفيذ زيارات إشرافية من الفريق المحلي خلال الشهر السابق", allowNA: false },
+          { id: "q_38", col: "AQ", text: "اتخاذ إجراءات فورية تجاه حالات الغياب أو الإهمال خلال أخر 6 شهور", allowNA: false }
+        ]
+      },
+      {
+        title: "الأداء الفني",
+        items: [
+          { id: "q_39", col: "AR", text: "الإلتزام بالتسجيل الطبي السليم (السجلات والملفات العائلية)", allowNA: false },
+          { id: "q_40", col: "AS", text: "تدقيق البيانات المسجلة بكافة الخدمات التي تم تقديمها للمواطنين والتحقق من صحتها", allowNA: false },
+          { id: "q_41", col: "AT", text: "تفعيل خط سير الطفل من صفر حتى 7 أيام", allowNA: false },
+          { id: "q_42", col: "AU", text: "ضم متابعة الطفل السليم لغرفة المشورة الاسرية بما يضمن خصوصية المريض وعدم التزاحم", allowNA: false },
+          { id: "q_43", col: "AV", text: "وجود تكامل بين خدمات الصحة الإنجابية و صحة الحوامل مع وجود طبيب مؤهل", allowNA: false }
+        ]
+      }
+    ];
+
+    const FACILITIES_BY_DISTRICT = {
+      "مركز الفيوم": [
+        { name: "العدوة", type: "وحدة صحية" },
+        { name: "البيضه", type: "وحدة صحية" },
+        { name: "أبو السعود", type: "وحدة صحية" },
+        { name: "العامرية", type: "وحدة صحية" },
+        { name: "اللاهون", type: "وحدة صحية" },
+        { name: "هوارة المقطع", type: "وحدة صحية" },
+        { name: "العزب", type: "وحدة صحية" }
+      ],
+      "بندر الفيوم": [
+        { name: "كيمان فارس", type: "مركز طبي" },
+        { name: "السد العالي", type: "مركز طبي" },
+        { name: "الحواتم", type: "عيادة حي" },
+        { name: "المشتل", type: "عيادة حي" }
+      ],
+      "طاميه": [
+        { name: "فرقص", type: "وحدة صحية" },
+        { name: "الروبيات", type: "وحدة صحية" },
+        { name: "كفر محفوظ", type: "وحدة صحية" },
+        { name: "المظاطلي", type: "وحدة صحية" },
+        { name: "فانوس", type: "وحدة صحية" }
+      ],
+      "ابشواي": [
+        { name: "ابوكساه", type: "وحدة صحية" },
+        { name: "سنرو القبلية", type: "وحدة صحية" },
+        { name: "هويدي", type: "وحدة صحية" },
+        { name: "الصفراوية", type: "وحدة صحية" },
+        { name: "أبو دنقاش", type: "وحدة صحية" },
+        { name: "طبهار", type: "وحدة صحية" }
+      ],
+      "يوسف الصديق": [
+        { name: "أبو صايم", type: "وحدة صحية" },
+        { name: "الخواجات", type: "وحدة صحية" },
+        { name: "رواق", type: "وحدة صحية" },
+        { name: "شعلان", type: "وحدة صحية" },
+        { name: "الصبيحي", type: "وحدة صحية" },
+        { name: "والي مزار", type: "وحدة صحية" },
+        { name: "بريشه", type: "وحدة صحية" },
+        { name: "مشرك قبلي", type: "وحدة صحية" }
+      ],
+      "اطسا": [
+        { name: "خليل الجندي", type: "وحدة صحية" },
+        { name: "قصر الباسل", type: "وحدة صحية" },
+        { name: "دانيال", type: "وحدة صحية" },
+        { name: "مطول", type: "وحدة صحية" },
+        { name: "تطون", type: "وحدة صحية" },
+        { name: "مركز طبي اطسا", type: "مركز طبي" }
+      ],
+      "سنورس": [
+        { name: "م بني عتمان", type: "مركز طبي" },
+        { name: "م سنورس", type: "مركز طبي" },
+        { name: "ابهيت", type: "وحدة صحية" },
+        { name: "بيهمو", type: "وحدة صحية" },
+        { name: "دوار جبله", type: "وحدة صحية" }
+      ]
+    };
+
+    const DEPARTMENTS = [
+      "المظهر العام",
+      "السلامة الإنشائية",
+      "الانضباط الإداري",
+      "بطاقة الأداء المتوازن",
+      "الكهنة / الرواكد",
+      "الأعطال",
+      "الميكنة",
+      "الطوارئ",
+      "المبادرات",
+      "عيادة طب الأسرة",
+      "عيادة الاخصائي",
+      "غرفة الملفات",
+      "عيادة الأسنان",
+      "التطعيمات",
+      "صحة الأم و الطفل",
+      "حديثي الولادة",
+      "الأمراض الغير سارية (قلبك أمانة / دعم نفسي - عيادة السمنة / نفقة الدولة )",
+      "الألبان الصناعية",
+      "المشروطية / غير القادرين",
+      "الصحة المدرسية / الشباب و المراهقين",
+      "تنظيم الأسرة",
+      "المعمل",
+      "الصيدلية",
+      "مكافحة عدوى",
+      "أخرى"
+    ];
+
+    const STORAGE_KEY = 'eval40_records_v1';
+    const DRAFT_KEY = 'eval40_draft_v1';
+    const PIN_STORAGE_KEY = 'eval40_supervisor_pin_v1';
+    const DEFAULT_SUPERVISOR_PIN = '123456';
+    const DISTRICT_ORDER = ['مركز الفيوم', 'بندر الفيوم', 'طاميه', 'ابشواي', 'يوسف الصديق', 'اطسا', 'سنورس'];
+
+    let answers = {};
+    let currentFilter = 'all';
+    let editingRecordId = null;
+    let negativesRows = [];
+    let currentReportSubtab = 'eval';
+    let reportChartInstances = [];
+    const collapsedDomains = new Set();
+    let draftWarned = false;
+
+    // ===== Photo store (IndexedDB) =====
+    // الصور بتتخزن في IndexedDB (مساحة أكبر بكتير) وفي السجل بنخزن مرجع قصير "idb:..." بس.
+    // لو IndexedDB مش متاح بنرجع للتخزين المباشر زي الإصدارات القديمة.
+    const PHOTO_DB_NAME = 'eval40_photos_v1';
+    const PHOTO_STORE = 'photos';
+    let photoDB = null;
+    const photoCache = {};
+
+    function openPhotoDB() {
+      return new Promise(resolve => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const rq = indexedDB.open(PHOTO_DB_NAME, 1);
+          rq.onupgradeneeded = () => { rq.result.createObjectStore(PHOTO_STORE); };
+          rq.onsuccess = () => resolve(rq.result);
+          rq.onerror = () => resolve(null);
+          rq.onblocked = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function idbTx(mode, fn) {
+      return new Promise((resolve, reject) => {
+        const tx = photoDB.transaction(PHOTO_STORE, mode);
+        fn(tx.objectStore(PHOTO_STORE));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+
+    async function loadAllPhotos() {
+      if (!photoDB) return;
+      await new Promise((resolve, reject) => {
+        const tx = photoDB.transaction(PHOTO_STORE, 'readonly');
+        const rq = tx.objectStore(PHOTO_STORE).openCursor();
+        rq.onsuccess = () => {
+          const c = rq.result;
+          if (c) { photoCache[c.key] = c.value; c.continue(); }
+        };
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function storePhoto(dataUrl) {
+      if (!photoDB || !dataUrl) return dataUrl;
+      const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try {
+        await idbTx('readwrite', st => st.put(dataUrl, id));
+        photoCache[id] = dataUrl;
+        return 'idb:' + id;
+      } catch (e) {
+        return dataUrl;
+      }
+    }
+
+    function resolvePhoto(v) {
+      if (!v) return '';
+      if (typeof v === 'string' && v.startsWith('idb:')) return photoCache[v.slice(4)] || '';
+      return v;
+    }
+
+    async function migrateAndCleanPhotos() {
+      if (!photoDB) return;
+      let records, draftObj = null;
+      try { records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return; }
+      const rawD = localStorage.getItem(DRAFT_KEY);
+      if (rawD) { try { draftObj = JSON.parse(rawD); } catch (e) { return; } }
+      const fields = ['photoData', 'afterPhotoData'];
+      const moveRows = async rows => {
+        let changed = false;
+        for (const row of (Array.isArray(rows) ? rows : [])) {
+          for (const f of fields) {
+            if (typeof row[f] === 'string' && row[f].startsWith('data:')) {
+              const ref = await storePhoto(row[f]);
+              if (ref.startsWith('idb:')) { row[f] = ref; changed = true; }
+            }
+          }
+        }
+        return changed;
+      };
+      let chR = false, chD = false;
+      for (const rec of records) { if (await moveRows(rec.negativesRows)) chR = true; }
+      if (draftObj && await moveRows(draftObj.negativesRows)) chD = true;
+      try { if (chR) localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      try { if (chD) localStorage.setItem(DRAFT_KEY, JSON.stringify(draftObj)); } catch (e) {}
+
+      // تنظيف الصور اليتيمة (اللي مفيش سجل ولا مسودة بتشاور عليها)
+      const used = new Set();
+      const collect = rows => (Array.isArray(rows) ? rows : []).forEach(row => {
+        fields.forEach(f => { if (typeof row[f] === 'string' && row[f].startsWith('idb:')) used.add(row[f].slice(4)); });
+      });
+      records.forEach(rec => collect(rec.negativesRows));
+      if (draftObj) collect(draftObj.negativesRows);
+      const orphans = Object.keys(photoCache).filter(id => !used.has(id));
+      if (orphans.length) {
+        try { await idbTx('readwrite', st => orphans.forEach(id => st.delete(id))); orphans.forEach(id => delete photoCache[id]); } catch (e) {}
+      }
+    }
+
+    function makeChart(ctx, cfg) {
+      if (typeof Chart === 'undefined') return { destroy() {} };
+      return new Chart(ctx, cfg);
+    }
+
+    // Supervisor Auth State
+    let isSupervisorUnlocked = false;
+    let pendingTargetTab = null;
+    let pinModalMode = 'verify'; // 'verify' | 'change_old' | 'change_new'
+
+    function getSupervisorPin() {
+      const saved = localStorage.getItem(PIN_STORAGE_KEY);
+      return (saved && /^\d{6}$/.test(saved)) ? saved : DEFAULT_SUPERVISOR_PIN;
+    }
+
+    function updateLockIcons() {
+      const icon = isSupervisorUnlocked ? '🔓' : '🔒';
+      const rIcon = document.getElementById('lockIconRecords');
+      const repIcon = document.getElementById('lockIconReports');
+      if (rIcon) rIcon.textContent = icon;
+      if (repIcon) repIcon.textContent = icon;
+    }
+
+    function openSupervisorPinModal(targetTab) {
+      pendingTargetTab = targetTab;
+      pinModalMode = 'verify';
+      const modal = document.getElementById('supervisorPinModal');
+      const title = document.getElementById('pinModalTitle');
+      const desc = document.getElementById('pinModalDesc');
+      const input = document.getElementById('supervisorPinInput');
+      const err = document.getElementById('supervisorPinError');
+      const submitBtn = document.getElementById('pinSubmitBtn');
+      const changeWrap = document.getElementById('pinChangeWrap');
+
+      title.textContent = '🔒 دخول المشرف فقط';
+      desc.textContent = 'أدخل الرقم السري المكون من 6 أرقام لعرض السجلات والتقارير';
+      submitBtn.textContent = 'دخول';
+      changeWrap.style.display = 'block';
+      err.style.display = 'none';
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function openChangePinMode() {
+      pinModalMode = 'change_old';
+      const title = document.getElementById('pinModalTitle');
+      const desc = document.getElementById('pinModalDesc');
+      const input = document.getElementById('supervisorPinInput');
+      const err = document.getElementById('supervisorPinError');
+      const submitBtn = document.getElementById('pinSubmitBtn');
+      const changeWrap = document.getElementById('pinChangeWrap');
+
+      title.textContent = '🔑 تغيير الرقم السري';
+      desc.textContent = 'أدخل الرقم السري الحالي المكون من 6 أرقام أولاً';
+      submitBtn.textContent = 'التالي';
+      changeWrap.style.display = 'none';
+      err.style.display = 'none';
+      input.value = '';
+      input.focus();
+    }
+
+    function closeSupervisorPinModal() {
+      document.getElementById('supervisorPinModal').classList.add('hidden');
+      document.getElementById('supervisorPinInput').value = '';
+      pendingTargetTab = null;
+      pinModalMode = 'verify';
+    }
+
+    function verifySupervisorPin() {
+      const input = document.getElementById('supervisorPinInput');
+      const err = document.getElementById('supervisorPinError');
+      const val = input.value.trim();
+
+      if (!/^\d{6}$/.test(val)) {
+        err.textContent = '⚠️ يجب إدخال 6 أرقام بالضبط';
+        err.style.display = 'block';
+        input.focus();
+        return;
+      }
+
+      if (pinModalMode === 'verify') {
+        if (val === getSupervisorPin()) {
+          isSupervisorUnlocked = true;
+          updateLockIcons();
+          const target = pendingTargetTab || 'records';
+          closeSupervisorPinModal();
+          showToast('🔓 تم التحقق من صلاحية المشرف');
+          applyTabSwitch(target);
+        } else {
+          err.textContent = '⚠️ الرقم السري غير صحيح، حاول مرة أخرى';
+          err.style.display = 'block';
+          input.value = '';
+          input.focus();
+        }
+      } else if (pinModalMode === 'change_old') {
+        if (val === getSupervisorPin()) {
+          pinModalMode = 'change_new';
+          document.getElementById('pinModalTitle').textContent = '🆕 الرقم السري الجديد';
+          document.getElementById('pinModalDesc').textContent = 'أدخل الرقم السري الجديد المكون من 6 أرقام';
+          document.getElementById('pinSubmitBtn').textContent = 'حفظ الباسورد';
+          err.style.display = 'none';
+          input.value = '';
+          input.focus();
+        } else {
+          err.textContent = '⚠️ الرقم السري الحالي غير صحيح';
+          err.style.display = 'block';
+          input.value = '';
+          input.focus();
+        }
+      } else if (pinModalMode === 'change_new') {
+        localStorage.setItem(PIN_STORAGE_KEY, val);
+        isSupervisorUnlocked = true;
+        updateLockIcons();
+        const target = pendingTargetTab || 'records';
+        closeSupervisorPinModal();
+        showToast('✅ تم تغيير الرقم السري للمشرف بنجاح');
+        applyTabSwitch(target);
+      }
+    }
+
+    function lockSupervisorSession() {
+      isSupervisorUnlocked = false;
+      updateLockIcons();
+      applyTabSwitch('form');
+      showToast('🔒 تم قفل السجلات والتقارير');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function populateFacilitiesSelect(district, selectedFacility = '') {
+      const fSel = document.getElementById('f_facility');
+      if (!fSel) return;
+      fSel.innerHTML = '';
+      if (!district || !FACILITIES_BY_DISTRICT[district]) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- اختر الإدارة أولاً --';
+        fSel.appendChild(opt);
+        return;
+      }
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = '-- اختر الوحدة / المركز --';
+      fSel.appendChild(defOpt);
+
+      FACILITIES_BY_DISTRICT[district].forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.name;
+        opt.textContent = item.name;
+        if (item.name === selectedFacility) opt.selected = true;
+        fSel.appendChild(opt);
+      });
+    }
+
+    function onDistrictChange() {
+      const d = document.getElementById('f_district').value;
+      populateFacilitiesSelect(d, '');
+      syncNegativesMeta();
+      saveDraft();
+    }
+
+    function onFacilityChange() {
+      const d = document.getElementById('f_district').value;
+      const f = document.getElementById('f_facility').value;
+      const pool = (d && FACILITIES_BY_DISTRICT[d]) ? FACILITIES_BY_DISTRICT[d] : [];
+      const found = pool.find(x => x.name === f);
+      if (found) {
+        const t = found.type;
+        const sel = document.getElementById('f_type');
+        if (t.includes('مركز')) sel.value = 'مركز طبي';
+        else if (t.includes('طفل')) sel.value = 'رعاية طفل';
+        else if (t.includes('عيادة')) sel.value = 'عيادة حي';
+        else sel.value = 'وحدة صحية';
+      }
+      syncNegativesMeta();
+      saveDraft();
+    }
+
+    function renderDomains() {
+      const container = document.getElementById('domainsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      let globalIdx = 0;
+
+      DOMAINS.forEach((dom, dIdx) => {
+        const visibleItems = dom.items.filter(item => {
+          const val = answers[item.id];
+          if (currentFilter === 'unanswered') return !val;
+          if (currentFilter === 'no') return val === 'لم يتم';
+          if (currentFilter === 'na_allowed') return item.allowNA;
+          return true;
+        });
+
+        const startIdx = globalIdx;
+        globalIdx += dom.items.length;
+
+        if (visibleItems.length === 0) return;
+
+        const domAnswered = dom.items.filter(it => answers[it.id]).length;
+        const card = document.createElement('div');
+        card.className = 'domain-card' + (collapsedDomains.has(dIdx) ? ' collapsed' : '');
+        card.id = `dom_${dIdx}`;
+
+        let itemsHtml = '';
+        dom.items.forEach((item, idxInDom) => {
+          const num = startIdx + idxInDom + 1;
+          const val = answers[item.id];
+          if (currentFilter === 'unanswered' && val) return;
+          if (currentFilter === 'no' && val !== 'لم يتم') return;
+          if (currentFilter === 'na_allowed' && !item.allowNA) return;
+
+          itemsHtml += `
+            <div class="item-row ${item.allowNA ? 'black-item' : ''}" id="row_${item.id}" data-dom="${dIdx}">
+              <div class="item-top">
+                <div class="item-text">
+                  <span class="item-idx">${num}</span>
+                  ${item.text}
+                </div>
+                ${item.allowNA ? '<span class="na-tag">مظلل أسود • يدعم NA</span>' : ''}
+              </div>
+              <div class="choice-group">
+                <button type="button" class="choice-btn ${val === 'تم' ? 'selected-yes' : ''}" data-v="تم" onclick="selectAnswer('${item.id}', 'تم')">✔ تم</button>
+                <button type="button" class="choice-btn ${val === 'لم يتم' ? 'selected-no' : ''}" data-v="لم يتم" onclick="selectAnswer('${item.id}', 'لم يتم')">✖ لم يتم</button>
+                ${item.allowNA ? `<button type="button" class="choice-btn ${val === 'NA' ? 'selected-na' : ''}" data-v="NA" onclick="selectAnswer('${item.id}', 'NA')">— NA</button>` : ''}
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="domain-header" onclick="toggleDomain(${dIdx})">
+            <div class="domain-title-wrap">
+              <span class="domain-num">${dIdx + 1}</span>
+              <span class="domain-name">${dom.title}</span>
+            </div>
+            <span class="domain-badge" id="dombadge_${dIdx}">${domAnswered} / ${dom.items.length}</span>
+          </div>
+          <div class="domain-body">
+            ${itemsHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function sanitizeAnswers(ansObj) {
+      const validNaIds = new Set(['q_3', 'q_11', 'q_23', 'q_33']);
+      const cleaned = {};
+      for (const [k, v] of Object.entries(ansObj || {})) {
+        if (v === 'NA' && !validNaIds.has(k)) continue;
+        cleaned[k] = v;
+      }
+      return cleaned;
+    }
+
+    function selectAnswer(qId, choice) {
+      if (answers[qId] === choice) {
+        delete answers[qId];
+      } else {
+        answers[qId] = choice;
+      }
+      refreshItemRow(qId);
+      updateStats();
+      saveDraft();
+    }
+
+    // تحديث البند المتغيّر بس (بدون إعادة رسم الصفحة) عشان حالة الطي والتمرير ما تضيعش
+    function refreshItemRow(qId) {
+      const row = document.getElementById('row_' + qId);
+      if (!row) return;
+      const val = answers[qId];
+      row.querySelectorAll('.choice-btn').forEach(b => {
+        const v = b.dataset.v;
+        let cls = 'choice-btn';
+        if (val === v) cls += (v === 'تم' ? ' selected-yes' : (v === 'لم يتم' ? ' selected-no' : ' selected-na'));
+        b.className = cls;
+      });
+      const dIdx = Number(row.dataset.dom);
+      const dom = DOMAINS[dIdx];
+      const badge = document.getElementById('dombadge_' + dIdx);
+      if (dom && badge) badge.textContent = `${dom.items.filter(it => answers[it.id]).length} / ${dom.items.length}`;
+    }
+
+    function goToNextUnanswered() {
+      let target = null, tDom = -1;
+      DOMAINS.forEach((dom, dIdx) => {
+        if (target) return;
+        const it = dom.items.find(x => !answers[x.id]);
+        if (it) { target = it; tDom = dIdx; }
+      });
+      if (!target) { showToast('🎉 كل البنود مُجابة'); return; }
+      if (currentFilter !== 'all') setFilter('all', document.querySelector('.pill'));
+      collapsedDomains.delete(tDom);
+      document.getElementById('dom_' + tDom)?.classList.remove('collapsed');
+      const row = document.getElementById('row_' + target.id);
+      if (!row) return;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.remove('flash');
+      void row.offsetWidth;
+      row.classList.add('flash');
+    }
+
+    function computeScore(ansObj) {
+      let yes = 0, no = 0, na = 0;
+      const totalItems = 43;
+      DOMAINS.forEach(dom => {
+        dom.items.forEach(it => {
+          const v = (ansObj || {})[it.id];
+          if (v === 'تم') yes++;
+          else if (v === 'لم يتم') no++;
+          else if (v === 'NA' && it.allowNA) na++;
+        });
+      });
+      const answered = yes + no + na;
+      const denom = totalItems - na;
+      const pct = denom > 0 ? (yes / denom) * 100 : 0;
+      const pctNo = denom > 0 ? (no / denom) * 100 : 0;
+      return { yes, no, na, answered, unanswered: totalItems - answered, pct, pctNo };
+    }
+
+    function updateStats() {
+      const s = computeScore(answers);
+      document.getElementById('statPct').textContent = s.pct.toFixed(2) + '%';
+      document.getElementById('statYes').textContent = s.yes;
+      document.getElementById('statNo').textContent = s.no;
+      document.getElementById('statNa').textContent = s.na;
+      document.getElementById('statAnswered').textContent = `${s.answered} / 43`;
+      const pf = document.getElementById('progFill');
+      if (pf) pf.style.width = ((s.answered / 43) * 100).toFixed(1) + '%';
+      document.getElementById('cntUnanswered').textContent = s.unanswered;
+      document.getElementById('cntNo').textContent = s.no;
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDomains();
+    }
+
+    function toggleDomain(idx) {
+      const el = document.getElementById(`dom_${idx}`);
+      if (!el) return;
+      el.classList.toggle('collapsed');
+      if (el.classList.contains('collapsed')) collapsedDomains.add(idx);
+      else collapsedDomains.delete(idx);
+    }
+
+    function toggleAllDomains(open) {
+      document.querySelectorAll('.domain-card').forEach(c => {
+        if (open) c.classList.remove('collapsed');
+        else c.classList.add('collapsed');
+      });
+      collapsedDomains.clear();
+      if (!open) DOMAINS.forEach((_, i) => collapsedDomains.add(i));
+    }
+
+    function getNextSerial() {
+      const records = getRecords();
+      if (records.length === 0) return '1';
+      let maxNum = 0;
+      records.forEach(r => {
+        const n = parseInt(r.meta?.serial, 10);
+        if (!isNaN(n) && n > maxNum) maxNum = n;
+      });
+      return String(Math.max(maxNum, records.length) + 1);
+    }
+
+    function getMeta() {
+      return {
+        serial: document.getElementById('f_serial').value.trim() || getNextSerial(),
+        gov: 'الفيوم',
+        district: document.getElementById('f_district').value,
+        facility: document.getElementById('f_facility').value,
+        type: document.getElementById('f_type').value,
+        date: document.getElementById('f_date').value,
+        evaluator: document.getElementById('f_evaluator').value.trim(),
+        notes: document.getElementById('f_notes').value.trim()
+      };
+    }
+
+    function setMeta(m) {
+      document.getElementById('f_serial').value = m.serial || getNextSerial();
+      document.getElementById('f_gov').value = 'الفيوم';
+      const dist = (m.district && FACILITIES_BY_DISTRICT[m.district]) ? m.district : '';
+      document.getElementById('f_district').value = dist;
+      populateFacilitiesSelect(dist, m.facility || '');
+      document.getElementById('f_type').value = m.type || 'وحدة صحية';
+      document.getElementById('f_date').value = m.date || new Date().toISOString().split('T')[0];
+      document.getElementById('f_evaluator').value = m.evaluator || '';
+      document.getElementById('f_notes').value = m.notes || '';
+    }
+
+    function createDefaultNegativeRow() {
+      return {
+        district: document.getElementById('f_district')?.value || '',
+        facility: document.getElementById('f_facility')?.value || '',
+        department: '',
+        negatives: '',
+        photoData: '',
+        photoName: '',
+        recommendation: '',
+        resolved: '',
+        afterPhotoData: '',
+        afterPhotoName: ''
+      };
+    }
+
+    function ensureNegativesRows() {
+      if (!Array.isArray(negativesRows) || negativesRows.length === 0) {
+        negativesRows = [createDefaultNegativeRow()];
+      }
+    }
+
+    function syncNegativesMeta() {
+      const d = document.getElementById('f_district').value;
+      const f = document.getElementById('f_facility').value;
+      ensureNegativesRows();
+      negativesRows.forEach(row => {
+        row.district = d;
+        row.facility = f;
+      });
+      renderNegatives();
+    }
+
+    function addNegativeRow() {
+      negativesRows.push(createDefaultNegativeRow());
+      renderNegatives();
+      saveDraft();
+    }
+
+    function removeNegativeRow(idx) {
+      if (negativesRows.length <= 1) {
+        negativesRows[0] = createDefaultNegativeRow();
+      } else {
+        negativesRows.splice(idx, 1);
+      }
+      renderNegatives();
+      saveDraft();
+    }
+
+    function updateNegativeField(idx, field, val) {
+      if (!negativesRows[idx]) return;
+      negativesRows[idx][field] = val;
+      saveDraft();
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderNegatives() {
+      ensureNegativesRows();
+      const d = document.getElementById('f_district')?.value || '';
+      const f = document.getElementById('f_facility')?.value || '';
+      const tbody = document.getElementById('negativesTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = negativesRows.map((row, idx) => {
+        row.district = d;
+        row.facility = f;
+        const deptOptions = [
+          `<option value="">-- اختر القسم --</option>`,
+          ...DEPARTMENTS.map(dep => `<option value="${escapeHtmlAttr(dep)}" ${row.department === dep ? 'selected' : ''}>${escapeHtmlAttr(dep)}</option>`)
+        ].join('');
+        return `
+          <tr>
+            <td>
+              <input type="text" class="neg-input" readonly value="${escapeHtmlAttr(d)}" placeholder="تُحدد من أعلى" />
+            </td>
+            <td>
+              <input type="text" class="neg-input" readonly value="${escapeHtmlAttr(f)}" placeholder="تُحدد من أعلى" />
+            </td>
+            <td>
+              <select class="neg-select" onchange="updateNegativeField(${idx}, 'department', this.value)">
+                ${deptOptions}
+              </select>
+            </td>
+            <td>
+              <textarea class="neg-textarea" placeholder="اكتب السلبيات التي تم رصدها أثناء المرور..."
+                oninput="updateNegativeField(${idx}, 'negatives', this.value)">${escapeHtmlAttr(row.negatives)}</textarea>
+            </td>
+            <td style="text-align:center; vertical-align:middle;">
+              <div class="neg-photo-box">
+                <label class="neg-photo-btn no-print" title="التقاط صورة بالكاميرا أو اختيار ملف من الجهاز">
+                  📷 ${row.photoData ? 'تغيير' : 'رفع صورة'}
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleNegativePhoto(${idx}, this, 'before')" />
+                </label>
+                ${row.photoData ? `
+                  <div class="neg-photo-preview-wrap">
+                    <img src="${resolvePhoto(row.photoData)}" class="neg-photo-thumb" alt="صورة قبل" onclick="openImgModal('${row.photoData}')" title="اضغط للتكبير" />
+                    <button type="button" class="neg-photo-remove no-print" title="حذف الصورة" onclick="removeNegativePhoto(${idx}, 'before')">✕</button>
+                  </div>
+                ` : '<span style="font-size:0.7rem; color:var(--muted);">بدون صورة</span>'}
+              </div>
+            </td>
+            <td>
+              <textarea class="neg-textarea" placeholder="اكتب التوصية أو الإجراء المتخذ..."
+                oninput="updateNegativeField(${idx}, 'recommendation', this.value)">${escapeHtmlAttr(row.recommendation)}</textarea>
+            </td>
+            <td style="vertical-align:middle;">
+              <select class="neg-select" onchange="updateNegativeField(${idx}, 'resolved', this.value)">
+                <option value="" ${!row.resolved ? 'selected' : ''}>-- اختر --</option>
+                <option value="نعم" ${row.resolved === 'نعم' ? 'selected' : ''}>نعم</option>
+                <option value="لا" ${row.resolved === 'لا' ? 'selected' : ''}>لا</option>
+              </select>
+            </td>
+            <td style="text-align:center; vertical-align:middle;">
+              <div class="neg-photo-box">
+                <label class="neg-photo-btn no-print" title="التقاط صورة بعد التلافي بالكاميرا أو اختيار ملف من الجهاز">
+                  📷 ${row.afterPhotoData ? 'تغيير' : 'صورة بعد'}
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleNegativePhoto(${idx}, this, 'after')" />
+                </label>
+                ${row.afterPhotoData ? `
+                  <div class="neg-photo-preview-wrap">
+                    <img src="${resolvePhoto(row.afterPhotoData)}" class="neg-photo-thumb" alt="صورة بعد" onclick="openImgModal('${row.afterPhotoData}')" title="اضغط للتكبير" />
+                    <button type="button" class="neg-photo-remove no-print" title="حذف الصورة" onclick="removeNegativePhoto(${idx}, 'after')">✕</button>
+                  </div>
+                ` : '<span style="font-size:0.7rem; color:var(--muted);">بدون صورة</span>'}
+              </div>
+            </td>
+            <td class="no-print" style="text-align:center; vertical-align:middle;">
+              <button type="button" class="neg-del-btn" title="حذف الصف" onclick="removeNegativeRow(${idx})">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function compressImageFile(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleNegativePhoto(idx, inputEl, stage = 'before') {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !negativesRows[idx]) return;
+      try {
+        showToast('⏳ جاري تجهيز وضغط الصورة...');
+        const dataUrl = await storePhoto(await compressImageFile(file));
+        if (stage === 'after') {
+          negativesRows[idx].afterPhotoData = dataUrl;
+          negativesRows[idx].afterPhotoName = file.name || 'صورة_بعد_التلافي.jpg';
+        } else {
+          negativesRows[idx].photoData = dataUrl;
+          negativesRows[idx].photoName = file.name || 'صورة_سلبية.jpg';
+        }
+        renderNegatives();
+        saveDraft();
+        showToast('📷 تم إرفاق الصورة بنجاح');
+      } catch (err) {
+        showToast('⚠️ تعذر قراءة الصورة، حاول مرة أخرى');
+      }
+    }
+
+    function removeNegativePhoto(idx, stage = 'before') {
+      if (!negativesRows[idx]) return;
+      if (stage === 'after') {
+        negativesRows[idx].afterPhotoData = '';
+        negativesRows[idx].afterPhotoName = '';
+      } else {
+        negativesRows[idx].photoData = '';
+        negativesRows[idx].photoName = '';
+      }
+      renderNegatives();
+      saveDraft();
+      showToast('🗑️ تم إزالة الصورة');
+    }
+
+    function openImgModal(src) {
+      if (!src) return;
+      document.getElementById('imgModalTarget').src = resolvePhoto(src);
+      document.getElementById('imgModal').classList.remove('hidden');
+    }
+
+    function closeImgModal() {
+      document.getElementById('imgModal').classList.add('hidden');
+      document.getElementById('imgModalTarget').src = '';
+    }
+
+    function saveDraft() {
+      const draft = { meta: getMeta(), answers, negativesRows, editingRecordId };
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (e) {
+        if (!draftWarned) {
+          draftWarned = true;
+          showToast('⚠️ تعذّر حفظ المسودة تلقائياً (المساحة ممتلئة). صدّر نسخة احتياطية وامسح القديم.');
+        }
+      }
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        try {
+          const d = JSON.parse(raw);
+          setMeta(d.meta || {});
+          answers = sanitizeAnswers(d.answers || {});
+          negativesRows = Array.isArray(d.negativesRows) && d.negativesRows.length ? d.negativesRows : [createDefaultNegativeRow()];
+          editingRecordId = d.editingRecordId || null;
+          return;
+        } catch (e) {}
+      }
+      setMeta({ date: new Date().toISOString().split('T')[0] });
+      negativesRows = [createDefaultNegativeRow()];
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCurrentRecord() {
+      const meta = getMeta();
+      if (!meta.district) {
+        showToast('⚠️ من فضلك اختر الإدارة الصحية أولاً');
+        document.getElementById('f_district').focus();
+        return false;
+      }
+      if (!meta.facility) {
+        showToast('⚠️ من فضلك اختر اسم المنشأة الصحية أولاً');
+        document.getElementById('f_facility').focus();
+        return false;
+      }
+      const score = computeScore(answers);
+      if (score.unanswered > 0) {
+        const okIncomplete = confirm(`⚠️ فيه ${score.unanswered} بند لم يُجب عليه.\nالبنود دي هتتحسب كأنها "لم تتم" في النسبة (${score.pct.toFixed(2)}%).\n\nتحفظ الاستمارة وهي ناقصة؟`);
+        if (!okIncomplete) return false;
+      }
+      const records = getRecords();
+      if (!editingRecordId) {
+        const dup = records.find(r => r.meta && r.meta.district === meta.district && r.meta.facility === meta.facility && r.meta.date === meta.date);
+        if (dup) {
+          if (confirm(`⚠️ فيه استمارة محفوظة لنفس المنشأة بنفس التاريخ (م ${dup.meta.serial || '-'}).\n\nموافق = تحديث الاستمارة الموجودة بهذه البيانات\nإلغاء = خيار آخر`)) {
+            editingRecordId = dup.id;
+            meta.serial = dup.meta.serial || meta.serial;
+            document.getElementById('f_serial').value = meta.serial;
+          } else if (!confirm('تحفظها كاستمارة منفصلة رغم التكرار؟')) {
+            return false;
+          }
+        }
+      }
+      let assignedSerial = meta.serial;
+      if (!editingRecordId) {
+        assignedSerial = getNextSerial();
+        meta.serial = assignedSerial;
+        document.getElementById('f_serial').value = assignedSerial;
+      }
+      const rec = {
+        id: editingRecordId || Date.now(),
+        meta,
+        answers: { ...answers },
+        negativesRows: negativesRows.map(r => ({
+          district: meta.district,
+          facility: meta.facility,
+          department: r.department || '',
+          negatives: r.negatives || '',
+          photoData: r.photoData || '',
+          photoName: r.photoName || '',
+          recommendation: r.recommendation || '',
+          resolved: r.resolved || '',
+          afterPhotoData: r.afterPhotoData || '',
+          afterPhotoName: r.afterPhotoName || ''
+        })),
+        score,
+        updatedAt: new Date().toISOString()
+      };
+      if (editingRecordId) {
+        const idx = records.findIndex(r => r.id === editingRecordId);
+        if (idx >= 0) records[idx] = rec;
+        else records.unshift(rec);
+      } else {
+        records.unshift(rec);
+        editingRecordId = rec.id;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast('⚠️ مساحة التخزين ممتلئة، قم بتصدير نسخة JSON ومسح القديم');
+        return false;
+      }
+      saveDraft();
+      renderRecords();
+      showToast(`⏳ تم الحفظ محلياً، جاري الرفع إلى Google Sheets...`);
+
+      // Push to Google Sheets in background / await
+      enqueueSave(rec);
+      setSyncUI('syncing', 'جاري الرفع...');
+      pushRecordToCloud(rec)
+        .then(serverRec => {
+          // Remove from pending queue
+          const q = getPendingQueue();
+          q.saves = q.saves.filter(x => String(x.id) !== String(rec.id));
+          savePendingQueue(q);
+
+          // Update local record with final server serial & Drive links
+          const latestRecs = getRecords();
+          const idx = latestRecs.findIndex(r => String(r.id) === String(rec.id));
+          if (idx >= 0) {
+            latestRecs[idx] = serverRec;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(latestRecs)); } catch (e) {}
+          }
+          if (String(editingRecordId) === String(rec.id) && serverRec.meta?.serial) {
+            document.getElementById('f_serial').value = serverRec.meta.serial;
+          }
+          renderRecords();
+          const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+          setSyncUI('online', `متصل (${timeStr})`);
+          showToast(`✅ تم الحفظ والمزامنة في Google Sheets (مسلسل: ${serverRec.meta?.serial || assignedSerial})`);
+        })
+        .catch(() => {
+          setSyncUI('offline', 'بانتظار الإنترنت للرفع');
+          showToast(`💾 تم الحفظ على الجهاز (${assignedSerial}) وسيُرفع تلقائياً عند توفر الإنترنت`);
+        });
+
+      return true;
+    }
+
+    function newEvaluation() {
+      answers = {};
+      editingRecordId = null;
+      setMeta({
+        serial: getNextSerial(),
+        gov: 'الفيوم',
+        date: new Date().toISOString().split('T')[0]
+      });
+      negativesRows = [createDefaultNegativeRow()];
+      saveDraft();
+      renderDomains();
+      renderNegatives();
+      updateStats();
+      switchTab('form');
+      showToast('📄 تم فتح استمارة جديدة');
+    }
+
+    function loadRecord(id) {
+      const rec = getRecords().find(r => r.id === id);
+      if (!rec) return;
+      editingRecordId = rec.id;
+      setMeta(rec.meta);
+      answers = sanitizeAnswers({ ...rec.answers });
+      negativesRows = Array.isArray(rec.negativesRows) && rec.negativesRows.length
+        ? rec.negativesRows.map(r => ({ ...r }))
+        : [createDefaultNegativeRow()];
+      saveDraft();
+      renderDomains();
+      renderNegatives();
+      updateStats();
+      switchTab('form');
+      showToast('✏️ تم تحميل الاستمارة للتعديل');
+    }
+
+    function deleteRecord(id) {
+      if (!confirm('هل أنت متأكد من حذف هذه الاستمارة من الجهاز ومن Google Sheets؟')) return;
+      const records = getRecords().filter(r => String(r.id) !== String(id));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      if (String(editingRecordId) === String(id)) editingRecordId = null;
+      renderRecords();
+      if (!document.getElementById('reportsView').classList.contains('hidden')) renderReports();
+
+      enqueueDelete(id);
+      setSyncUI('syncing', 'جاري الحذف...');
+      deleteRecordFromCloud(id)
+        .then(() => {
+          const q = getPendingQueue();
+          q.deletes = q.deletes.filter(x => String(x) !== String(id));
+          savePendingQueue(q);
+          const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+          setSyncUI('online', `متصل (${timeStr})`);
+          showToast('🗑️ تم الحذف من الجهاز ومن Google Sheets');
+        })
+        .catch(() => {
+          setSyncUI('offline', 'بانتظار الإنترنت للحذف');
+          showToast('🗑️ تم الحذف محلياً وسيُحذف من الشيت عند عودة الإنترنت');
+        });
+    }
+
+    function clearAllRecords() {
+      if (!confirm('هل أنت متأكد من مسح جميع السجلات المحفوظة؟')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderRecords();
+      showToast('🗑️ تم مسح جميع السجلات');
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      const countEl = document.getElementById('savedCount');
+      if (countEl) countEl.textContent = records.length;
+      const tbody = document.getElementById('recordsTableBody');
+      if (!tbody) return;
+      if (records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:24px;">لا توجد استمارات محفوظة بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = records.map((r, i) => {
+        const sc = computeScore(r.answers || {});
+        const pct = sc.pct;
+        const cls = pct >= 75 ? 'score-high' : (pct >= 70 ? 'score-mid' : 'score-low');
+        return `
+          <tr>
+            <td>${escapeHtmlAttr(r.meta.serial || (i + 1))}</td>
+            <td>${r.meta.date || '-'}</td>
+            <td>${escapeHtmlAttr(r.meta.district || '-')}</td>
+            <td><strong>${escapeHtmlAttr(r.meta.facility)}</strong></td>
+            <td>${escapeHtmlAttr(r.meta.type)}</td>
+            <td style="color:var(--yes); font-weight:700;">${sc.yes}</td>
+            <td style="color:var(--no); font-weight:700;">${sc.no}</td>
+            <td>${sc.na}</td>
+            <td><span class="badge-score ${cls}">${pct.toFixed(2)}%</span>${sc.unanswered > 0 ? `<span class="badge-incomplete" title="بنود لم يُجب عليها: ${sc.unanswered}">ناقصة ${sc.answered}/43</span>` : ''}</td>
+            <td>
+              <button type="button" class="btn btn-outline" style="padding:4px 9px; font-size:0.78rem;" onclick="loadRecord(${r.id})">فتح / تعديل</button>
+              <button type="button" class="btn btn-danger" style="padding:4px 9px; font-size:0.78rem;" onclick="deleteRecord(${r.id})">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function recordsToCSV(recordsList) {
+      const allItems = DOMAINS.flatMap(d => d.items);
+      const headers = [
+        'م', 'المحافظة', 'المنطقة الطبية / الإدارة الصحية', 'إسم المنشأة الصحية',
+        'نوع المنشأة', 'تاريخ المرور', 'القائم بالمرور',
+        ...allItems.map(it => it.text),
+        'الإجمالي (تم %)', 'الإجمالي (لم يتم %)', 'القسم والسلبيات', 'التوصية / الإجراء المتخذ', 'ملاحظات'
+      ];
+      const escapeCSV = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = recordsList.map((r, idx) => {
+        const s = computeScore(r.answers);
+        const negList = (r.negativesRows || []).filter(x => x.negatives || x.recommendation || x.department);
+        const negText = negList.map((x, i) => `${negList.length > 1 ? (i + 1) + '- ' : ''}${x.department ? '[' + x.department + '] ' : ''}${x.negatives || ''}`).join(' | ');
+        const recText = negList.map((x, i) => `${negList.length > 1 ? (i + 1) + '- ' : ''}${x.recommendation || ''}`).join(' | ');
+        return [
+          r.meta.serial || (idx + 1),
+          r.meta.gov,
+          r.meta.district,
+          r.meta.facility,
+          r.meta.type,
+          r.meta.date,
+          r.meta.evaluator,
+          ...allItems.map(it => r.answers[it.id] || ''),
+          s.pct.toFixed(2) + '%',
+          s.pctNo.toFixed(2) + '%',
+          negText,
+          recText,
+          r.meta.notes
+        ].map(escapeCSV).join(',');
+      });
+      return '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\n');
+    }
+
+    function downloadCSV(csvContent, filename) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCurrentCSV() {
+      const meta = getMeta();
+      const tempRec = { meta, answers, negativesRows, score: computeScore(answers) };
+      const fname = `استمارة_تقييم_ال40_${meta.facility || 'منشأة'}.csv`;
+      downloadCSV(recordsToCSV([tempRec]), fname);
+      showToast('📥 تم تصدير الاستمارة الحالية');
+    }
+
+    function exportNegativesCSV() {
+      const records = getRecords();
+      if (records.length === 0) {
+        showToast('⚠️ لا توجد سجلات محفوظة للتصدير');
+        return;
+      }
+      const headers = ['الإدارة', 'الوحدة', 'القسم', 'السلبيات', 'صورة قبل', 'التوصية / الإجراء المتخذ', 'هل تم تلافي السلبية؟', 'صورة بعد'];
+      const escapeCSV = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [];
+      records.forEach(r => {
+        const list = (r.negativesRows || []).filter(x => (x.negatives && x.negatives.trim()) || (x.recommendation && x.recommendation.trim()) || (x.department && x.department.trim()) || x.photoData || x.afterPhotoData || x.resolved);
+        list.forEach(item => {
+          rows.push([
+            r.meta.district || item.district || '',
+            r.meta.facility || item.facility || '',
+            item.department || '',
+            item.negatives || '',
+            item.photoData ? 'مرفق صورة' : 'لا يوجد',
+            item.recommendation || '',
+            item.resolved || '',
+            item.afterPhotoData ? 'مرفق صورة' : 'لا يوجد'
+          ].map(escapeCSV).join(','));
+        });
+      });
+      if (rows.length === 0) {
+        showToast('⚠️ لا توجد سلبيات مسجلة في السجلات');
+        return;
+      }
+      const csv = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\n');
+      downloadCSV(csv, `سلبيات_المرور_تقييم_ال40_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('📥 تم تصدير جدول السلبيات');
+    }
+
+    function exportAllCSV() {
+      const records = getRecords();
+      if (records.length === 0) {
+        showToast('⚠️ لا توجد سجلات محفوظة للتصدير');
+        return;
+      }
+      downloadCSV(recordsToCSV(records), `سجل_استمارة_تقييم_ال40_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('📥 تم تصدير جميع السجلات');
+    }
+
+    // ===== نسخ احتياطي JSON + استيراد ودمج =====
+    function recordForExport(rec) {
+      const c = JSON.parse(JSON.stringify(rec));
+      (c.negativesRows || []).forEach(r => {
+        ['photoData', 'afterPhotoData'].forEach(f => { if (r[f]) r[f] = resolvePhoto(r[f]); });
+      });
+      return c;
+    }
+
+    function makeBackupPayload(list) {
+      return { app: 'eval40', version: 15, exportedAt: new Date().toISOString(), records: list.map(recordForExport) };
+    }
+
+    function downloadJSON(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportBackupJSON() {
+      const recs = getRecords();
+      if (recs.length === 0) { showToast('⚠️ لا توجد سجلات للنسخ الاحتياطي'); return; }
+      const today = new Date().toISOString().split('T')[0];
+      downloadJSON(makeBackupPayload(recs), `نسخة_احتياطية_ال40_${today}.json`);
+      showToast(`💾 تم تصدير ${recs.length} استمارة`);
+    }
+
+    function exportCurrentJSON() {
+      if (!saveCurrentRecord()) return;
+      const rec = getRecords().find(r => r.id === editingRecordId);
+      if (!rec) return;
+      const name = `استمارة_${rec.meta.facility || 'منشأة'}_${rec.meta.date || ''}.json`;
+      downloadJSON(makeBackupPayload([rec]), name);
+      showToast('📤 تم حفظ الاستمارة وتصدير ملف JSON');
+    }
+
+    function nextSerialFrom(used) {
+      let m = 0;
+      used.forEach(v => { const n = parseInt(v, 10); if (!isNaN(n) && n > m) m = n; });
+      return String(m + 1);
+    }
+
+    async function importBackupFiles(inputEl) {
+      const files = Array.from(inputEl.files || []);
+      inputEl.value = '';
+      if (!files.length) return;
+      showToast('⏳ جاري الاستيراد والدمج...');
+      let added = 0, updated = 0, skipped = 0, invalid = 0;
+      const records = getRecords();
+      const byId = new Map(records.map(r => [String(r.id), r]));
+      const usedSerials = new Set(records.map(r => String(r.meta?.serial || '')));
+
+      for (const file of files) {
+        let payload;
+        try { payload = JSON.parse(await file.text()); } catch (e) { invalid++; continue; }
+        const list = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.records) ? payload.records : null);
+        if (!list || (payload && payload.app && payload.app !== 'eval40')) { invalid++; continue; }
+
+        for (const raw of list) {
+          if (!raw || raw.id == null || !raw.meta || typeof raw.answers !== 'object' || raw.answers === null) { invalid++; continue; }
+          const rec = {
+            id: raw.id,
+            meta: { ...raw.meta },
+            answers: sanitizeAnswers(raw.answers),
+            negativesRows: [],
+            updatedAt: raw.updatedAt || ''
+          };
+          for (const nr of (Array.isArray(raw.negativesRows) ? raw.negativesRows : [])) {
+            const row = {
+              district: rec.meta.district || '',
+              facility: rec.meta.facility || '',
+              department: nr.department || '',
+              negatives: nr.negatives || '',
+              photoData: nr.photoData || '',
+              photoName: nr.photoName || '',
+              recommendation: nr.recommendation || '',
+              resolved: nr.resolved || '',
+              afterPhotoData: nr.afterPhotoData || '',
+              afterPhotoName: nr.afterPhotoName || ''
+            };
+            for (const f of ['photoData', 'afterPhotoData']) {
+              if (typeof row[f] === 'string' && row[f].startsWith('data:')) row[f] = await storePhoto(row[f]);
+              else if (typeof row[f] === 'string' && row[f].startsWith('idb:')) row[f] = '';
+            }
+            rec.negativesRows.push(row);
+          }
+          rec.score = computeScore(rec.answers);
+
+          const existing = byId.get(String(rec.id));
+          if (existing) {
+            if ((rec.updatedAt || '') > (existing.updatedAt || '')) {
+              rec.meta.serial = existing.meta?.serial || rec.meta.serial;
+              Object.assign(existing, rec);
+              updated++;
+            } else {
+              skipped++;
+            }
+            continue;
+          }
+          let ser = String(rec.meta.serial || '');
+          if (!ser || usedSerials.has(ser)) {
+            ser = nextSerialFrom(usedSerials);
+            rec.meta.serial = ser;
+          }
+          usedSerials.add(ser);
+          records.push(rec);
+          byId.set(String(rec.id), rec);
+          added++;
+        }
+      }
+
+      records.sort((a, b) =>
+        String(b.meta?.date || '').localeCompare(String(a.meta?.date || '')) ||
+        String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        alert('⚠️ مساحة التخزين ممتلئة ولم يتم حفظ الاستيراد. صدّر نسخة احتياطية وامسح القديم ثم أعد المحاولة.');
+        return;
+      }
+      renderRecords();
+      if (!document.getElementById('reportsView').classList.contains('hidden')) renderReports();
+
+      const groups = {};
+      records.forEach(r => {
+        const k = `${r.meta?.district}|${r.meta?.facility}|${r.meta?.date}`;
+        groups[k] = (groups[k] || 0) + 1;
+      });
+      const dupGroups = Object.values(groups).filter(n => n > 1).length;
+      let msg = `تم الاستيراد:\n✅ مضافة: ${added}\n🔄 محدّثة: ${updated}\n⏭ متجاهلة (موجودة بنفس الحالة أو أحدث): ${skipped}`;
+      if (invalid) msg += `\n⚠️ ملفات/استمارات غير صالحة: ${invalid}`;
+      if (dupGroups) msg += `\n\nℹ️ فيه ${dupGroups} مجموعة استمارات لنفس المنشأة بنفس التاريخ، راجعها في السجل.`;
+      alert(msg);
+    }
+
+    function destroyReportCharts() {
+      reportChartInstances.forEach(ch => {
+        try { ch.destroy(); } catch (e) {}
+      });
+      reportChartInstances = [];
+    }
+
+    function setReportSubtab(sub) {
+      currentReportSubtab = sub;
+      document.getElementById('subtabEvalBtn')?.classList.toggle('active', sub === 'eval');
+      document.getElementById('subtabItemsChartsBtn')?.classList.toggle('active', sub === 'items_charts');
+      document.getElementById('subtabNoBtn')?.classList.toggle('active', sub === 'no_items');
+      document.getElementById('subtabNegBtn')?.classList.toggle('active', sub === 'negatives');
+      renderReports();
+    }
+
+    function getReportBaseRecords() {
+      const onlyComplete = document.getElementById('repCompleteOnly')?.checked;
+      const recs = getRecords();
+      return onlyComplete ? recs.filter(r => computeScore(r.answers || {}).unanswered === 0) : recs;
+    }
+
+    function getFilteredRecordsForReports() {
+      const distFilter = document.getElementById('repDistrictFilter')?.value || 'ALL';
+      const records = getReportBaseRecords();
+      if (distFilter === 'ALL') return records;
+      return records.filter(r => (r.meta?.district || '') === distFilter);
+    }
+
+    function getTargetDistricts() {
+      const distFilter = document.getElementById('repDistrictFilter')?.value || 'ALL';
+      return distFilter === 'ALL' ? DISTRICT_ORDER : [distFilter];
+    }
+
+    function computeDistrictRankingStats(allRecords) {
+      const stats = [];
+      DISTRICT_ORDER.forEach(dist => {
+        const dRecs = allRecords.filter(r => (r.meta?.district || '') === dist);
+        if (dRecs.length === 0) return;
+
+        let totalYes = 0, totalNo = 0, totalNa = 0, totalNegs = 0;
+        dRecs.forEach(r => {
+          const sc = computeScore(r.answers || {});
+          totalYes += sc.yes;
+          totalNo += sc.no;
+          totalNa += sc.na;
+          const negList = (r.negativesRows || []).filter(x =>
+            (x.department && x.department.trim()) ||
+            (x.negatives && x.negatives.trim()) ||
+            (x.recommendation && x.recommendation.trim()) ||
+            x.photoData || x.afterPhotoData || x.resolved
+          );
+          totalNegs += negList.length;
+        });
+
+        const totalDenom = (dRecs.length * 43) - totalNa;
+        const pct = totalDenom > 0 ? (totalYes / totalDenom) * 100 : 0;
+
+        stats.push({
+          district: dist,
+          formsCount: dRecs.length,
+          yes: totalYes,
+          no: totalNo,
+          na: totalNa,
+          negsCount: totalNegs,
+          pct: Number(pct.toFixed(2))
+        });
+      });
+
+      stats.sort((a, b) => (b.pct - a.pct) || (b.yes - a.yes));
+      stats.forEach((item, index) => {
+        item.rank = index + 1;
+      });
+      return stats;
+    }
+
+    function computeAllItemsStatsByDistrict(allRecords, districts) {
+      const itemsMeta = [];
+      let num = 0;
+      DOMAINS.forEach((dom, dIdx) => {
+        dom.items.forEach(it => {
+          num++;
+          const byDist = {};
+          districts.forEach(dist => {
+            const dRecs = allRecords.filter(r => (r.meta?.district || '') === dist);
+            let yes = 0, no = 0, na = 0;
+            dRecs.forEach(r => {
+              const v = (r.answers || {})[it.id];
+              if (v === 'تم') yes++;
+              else if (v === 'لم يتم') no++;
+              else if (v === 'NA' && it.allowNA) na++;
+            });
+            const denom = dRecs.length - na;
+            const pct = denom > 0 ? Number(((yes / denom) * 100).toFixed(2)) : null;
+            byDist[dist] = { forms: dRecs.length, yes, no, na, pct };
+          });
+
+          const selRecs = allRecords.filter(r => districts.includes(r.meta?.district || ''));
+          let oYes = 0, oNo = 0, oNa = 0;
+          selRecs.forEach(r => {
+            const v = (r.answers || {})[it.id];
+            if (v === 'تم') oYes++;
+            else if (v === 'لم يتم') oNo++;
+            else if (v === 'NA' && it.allowNA) oNa++;
+          });
+          const oDenom = selRecs.length - oNa;
+          const overallPct = oDenom > 0 ? Number(((oYes / oDenom) * 100).toFixed(2)) : 0;
+
+          itemsMeta.push({
+            id: it.id,
+            num,
+            domainIdx: dIdx,
+            domainTitle: dom.title,
+            text: it.text,
+            allowNA: it.allowNA,
+            byDist,
+            overall: { yes: oYes, no: oNo, na: oNa, pct: overallPct }
+          });
+        });
+      });
+      return itemsMeta;
+    }
+
+    function renderReports() {
+      const area = document.getElementById('reportsContentArea');
+      const badge = document.getElementById('repRecordsSummaryBadge');
+      if (!area) return;
+
+      const allRecords = getReportBaseRecords();
+      const filteredRecords = getFilteredRecordsForReports();
+      if (badge) {
+        badge.textContent = `إجمالي الاستمارات المحفوظة: ${getRecords().length} | المحسوبة في التقارير: ${allRecords.length} | المعروضة حسب الفلتر: ${filteredRecords.length}`;
+      }
+
+      if (allRecords.length === 0) {
+        destroyReportCharts();
+        area.innerHTML = '<div style="text-align:center; padding:30px; color:var(--muted); font-weight:700;">لا توجد استمارات محفوظة بعد. قم بتسجيل وحفظ استمارة أو أكثر أولاً لتظهر التقارير والرسوم البيانية.</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      if (currentReportSubtab === 'eval') {
+        htmlOut = buildPerDistrictEvaluationHTML(filteredRecords, getTargetDistricts())
+                + buildRankingAndOverviewChartsHTML(allRecords);
+      } else if (currentReportSubtab === 'items_charts') {
+        htmlOut = buildAllItemsDetailedTableAndChartsHTML(allRecords, getTargetDistricts());
+      } else if (currentReportSubtab === 'no_items') {
+        htmlOut = buildDistrictNoItemsHTML(filteredRecords, getTargetDistricts());
+      } else if (currentReportSubtab === 'negatives') {
+        htmlOut = buildDistrictNegativesHTML(filteredRecords, getTargetDistricts());
+      }
+
+      area.innerHTML = htmlOut;
+      if (typeof Chart === 'undefined' && (currentReportSubtab === 'eval' || currentReportSubtab === 'items_charts')) {
+        area.insertAdjacentHTML('afterbegin', '<div class="chart-offline-note no-print">⚠️ الرسوم البيانية محتاجة اتصال بالإنترنت لتحميلها. الجداول والأرقام شغالة طبيعي، وهتظهر الرسوم أول ما يتوفر النت وتعيد فتح الملف.</div>');
+      }
+
+      if (currentReportSubtab === 'eval') {
+        initOverviewCharts(allRecords);
+      } else if (currentReportSubtab === 'items_charts') {
+        initEveryItemCharts(allRecords, getTargetDistricts());
+      } else {
+        destroyReportCharts();
+      }
+    }
+
+    function buildPerDistrictEvaluationHTML(records, districts) {
+      let htmlOut = '';
+      districts.forEach(dist => {
+        const dRecs = records.filter(r => (r.meta?.district || '') === dist);
+        if (dRecs.length === 0) return;
+
+        let totalYes = 0, totalNo = 0, totalNa = 0;
+        dRecs.forEach(r => {
+          const sc = computeScore(r.answers || {});
+          totalYes += sc.yes;
+          totalNo += sc.no;
+          totalNa += sc.na;
+        });
+        const totalDenom = (dRecs.length * 43) - totalNa;
+        const overallPct = totalDenom > 0 ? (totalYes / totalDenom) * 100 : 0;
+
+        const domRows = DOMAINS.map((dom, dIdx) => {
+          let dYes = 0, dNo = 0, dNa = 0;
+          dRecs.forEach(r => {
+            dom.items.forEach(it => {
+              const v = (r.answers || {})[it.id];
+              if (v === 'تم') dYes++;
+              else if (v === 'لم يتم') dNo++;
+              else if (v === 'NA' && it.allowNA) dNa++;
+            });
+          });
+          const dDenom = (dRecs.length * dom.items.length) - dNa;
+          const dPct = dDenom > 0 ? (dYes / dDenom) * 100 : 0;
+          const cls = dPct >= 75 ? 'score-high' : (dPct >= 70 ? 'score-mid' : 'score-low');
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:800;">${dIdx + 1}</td>
+              <td><strong>${escapeHtmlAttr(dom.title)}</strong></td>
+              <td style="text-align:center;">${dom.items.length}</td>
+              <td style="text-align:center; color:var(--yes); font-weight:700;">${dYes}</td>
+              <td style="text-align:center; color:var(--no); font-weight:700;">${dNo}</td>
+              <td style="text-align:center;">${dNa}</td>
+              <td style="text-align:center;"><span class="badge-score ${cls}">${dPct.toFixed(2)}%</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        let qNum = 0;
+        const itemRows = DOMAINS.flatMap(dom => dom.items.map(it => {
+          qNum++;
+          let iYes = 0, iNo = 0, iNa = 0;
+          dRecs.forEach(r => {
+            const v = (r.answers || {})[it.id];
+            if (v === 'تم') iYes++;
+            else if (v === 'لم يتم') iNo++;
+            else if (v === 'NA' && it.allowNA) iNa++;
+          });
+          const iDenom = dRecs.length - iNa;
+          const iPct = iDenom > 0 ? (iYes / iDenom) * 100 : 0;
+          const iCls = iPct >= 75 ? 'score-high' : (iPct >= 70 ? 'score-mid' : 'score-low');
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:800;">${qNum}</td>
+              <td>${escapeHtmlAttr(it.text)}</td>
+              <td style="text-align:center; color:var(--yes); font-weight:700;">${iYes}</td>
+              <td style="text-align:center; color:var(--no); font-weight:700;">${iNo}</td>
+              <td style="text-align:center;">${iNa}</td>
+              <td style="text-align:center;"><span class="badge-score ${iCls}">${iPct.toFixed(2)}%</span></td>
+            </tr>
+          `;
+        })).join('');
+
+        const facRows = dRecs.map(r => {
+          const sc = computeScore(r.answers || {});
+          const fCls = sc.pct >= 75 ? 'score-high' : (sc.pct >= 70 ? 'score-mid' : 'score-low');
+          return `
+            <tr>
+              <td>${r.meta.serial || '-'}</td>
+              <td><strong>${escapeHtmlAttr(r.meta.facility || '-')}</strong></td>
+              <td>${escapeHtmlAttr(r.meta.type || '-')}</td>
+              <td>${escapeHtmlAttr(r.meta.date || '-')}</td>
+              <td style="color:var(--yes); font-weight:700;">${sc.yes}</td>
+              <td style="color:var(--no); font-weight:700;">${sc.no}</td>
+              <td>${sc.na}</td>
+              <td><span class="badge-score ${fCls}">${sc.pct.toFixed(2)}%</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        const ovCls = overallPct >= 75 ? 'score-high' : (overallPct >= 70 ? 'score-mid' : 'score-low');
+
+        htmlOut += `
+          <div class="district-report-card">
+            <div class="district-report-header">
+              <h3 class="district-report-title">🏥 تقييم إدارة: ${escapeHtmlAttr(dist)} (على حدة)</h3>
+              <div class="district-report-meta">
+                <span class="rep-chip">عدد الوحدات/الاستمارات: ${dRecs.length}</span>
+                <span class="rep-chip">إجمالي (تم): ${totalYes}</span>
+                <span class="rep-chip">إجمالي (لم يتم): ${totalNo}</span>
+                <span class="rep-chip" style="background:#dcfce7; color:#14532d; border-color:#86efac;">نسبة تقييم الإدارة: ${overallPct.toFixed(2)}%</span>
+              </div>
+            </div>
+            <div class="district-report-body">
+              <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px; font-size:0.9rem;">1- نسب التقييم في المحاور الـ 8 الرئيسية</div>
+              <div class="table-wrap" style="margin-bottom:14px;">
+                <table class="domain-mini-table">
+                  <thead>
+                    <tr>
+                      <th style="width:6%; text-align:center;">م</th>
+                      <th style="width:44%;">المحور الرئيسي</th>
+                      <th style="width:9%; text-align:center;">البنود</th>
+                      <th style="width:10%; text-align:center;">تم</th>
+                      <th style="width:10%; text-align:center;">لم يتم</th>
+                      <th style="width:8%; text-align:center;">NA</th>
+                      <th style="width:13%; text-align:center;">نسبة (تم %)</th>
+                    </tr>
+                  </thead>
+                  <tbody>${domRows}</tbody>
+                </table>
+              </div>
+
+              <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px; font-size:0.9rem;">2- نسب التقييم التفصيلية لكل بند من الـ 43 بنداً داخل الإدارة</div>
+              <div class="table-wrap" style="margin-bottom:14px; max-height:340px; overflow-y:auto;">
+                <table class="detail-pct-table">
+                  <thead>
+                    <tr>
+                      <th style="width:7%;">رقم</th>
+                      <th style="width:53%;">نص البند</th>
+                      <th style="width:9%;">تم</th>
+                      <th style="width:9%;">لم يتم</th>
+                      <th style="width:8%;">NA</th>
+                      <th style="width:14%;">نسبة (تم %)</th>
+                    </tr>
+                  </thead>
+                  <tbody>${itemRows}</tbody>
+                </table>
+              </div>
+
+              <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px; font-size:0.9rem;">3- وحدات الإدارة المسجلة (${dRecs.length} وحدة) — <span class="badge-score ${ovCls}">إجمالي الإدارة: ${overallPct.toFixed(2)}%</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>م</th>
+                      <th>الوحدة / المنشأة</th>
+                      <th>النوع</th>
+                      <th>التاريخ</th>
+                      <th>تم</th>
+                      <th>لم يتم</th>
+                      <th>NA</th>
+                      <th>النسبة</th>
+                    </tr>
+                  </thead>
+                  <tbody>${facRows}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      return htmlOut || '<div style="text-align:center; padding:24px; color:var(--muted);">لا توجد بيانات مطابقة للتصفية المختارة.</div>';
+    }
+
+    function buildRankingAndOverviewChartsHTML(allRecords) {
+      const ranked = computeDistrictRankingStats(allRecords);
+      if (ranked.length === 0) return '';
+
+      const rowsHtml = ranked.map(item => {
+        const medalClass = item.rank === 1 ? 'rank-1'
+          : (item.rank === 2 ? 'rank-2'
+          : (item.rank === 3 ? 'rank-3' : 'rank-other'));
+        const medalLabel = item.rank === 1 ? '🥇 1'
+          : (item.rank === 2 ? '🥈 2'
+          : (item.rank === 3 ? '🥉 3' : `#${item.rank}`));
+        const scoreCls = item.pct >= 75 ? 'score-high' : (item.pct >= 70 ? 'score-mid' : 'score-low');
+
+        return `
+          <tr>
+            <td><span class="rank-medal ${medalClass}">${medalLabel}</span></td>
+            <td><strong>${escapeHtmlAttr(item.district)}</strong></td>
+            <td>${item.formsCount}</td>
+            <td style="color:var(--yes); font-weight:700;">${item.yes}</td>
+            <td style="color:var(--no); font-weight:700;">${item.no}</td>
+            <td>${item.na}</td>
+            <td>${item.negsCount}</td>
+            <td><span class="badge-score ${scoreCls}">${item.pct.toFixed(2)}%</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="rep-bottom-charts-section">
+          <div class="rep-section-banner">
+            <h3>🏆 ترتيب الإدارات الصحية حسب نسب التقييم (تم %)</h3>
+            <span style="font-size:0.8rem; color:var(--muted); font-weight:700;">مرتب تنازلياً من الأعلى للأقل</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rank-table">
+              <thead>
+                <tr>
+                  <th style="width:9%;">الترتيب</th>
+                  <th style="width:21%;">الإدارة الصحية</th>
+                  <th style="width:11%;">الوحدات</th>
+                  <th style="width:10%;">تم</th>
+                  <th style="width:10%;">لم يتم</th>
+                  <th style="width:9%;">NA</th>
+                  <th style="width:12%;">السلبيات</th>
+                  <th style="width:18%;">نسبة التقييم (تم %)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h4 class="chart-card-title">ترتيب ونسب تقييم الإدارات الصحية (تم %)</h4>
+              <div class="chart-canvas-wrap"><canvas id="chartDistrictPct"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <h4 class="chart-card-title">مقارنة إجمالي (تم) و (لم يتم) بكل إدارة</h4>
+              <div class="chart-canvas-wrap"><canvas id="chartDistrictYesNo"></canvas></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initOverviewCharts(allRecords) {
+      destroyReportCharts();
+      if (typeof Chart === 'undefined') return;
+      const ranked = computeDistrictRankingStats(allRecords);
+      if (ranked.length === 0) return;
+
+      if (window.Chart && Chart.defaults && Chart.defaults.font) {
+        Chart.defaults.font.family = "'Cairo', sans-serif";
+      }
+
+      const labels = ranked.map(r => r.district);
+      const pcts = ranked.map(r => r.pct);
+      const yesArr = ranked.map(r => r.yes);
+      const noArr = ranked.map(r => r.no);
+
+      const ctxPct = document.getElementById('chartDistrictPct')?.getContext('2d');
+      if (ctxPct) {
+        reportChartInstances.push(makeChart(ctxPct, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'نسبة التقييم (تم %)',
+              data: pcts,
+              backgroundColor: pcts.map(v => v >= 75 ? '#16a34a' : (v >= 70 ? '#d97706' : '#dc2626')),
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } },
+            plugins: { legend: { display: false } }
+          }
+        }));
+      }
+
+      const ctxYesNo = document.getElementById('chartDistrictYesNo')?.getContext('2d');
+      if (ctxYesNo) {
+        reportChartInstances.push(makeChart(ctxYesNo, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'تم', data: yesArr, backgroundColor: '#16a34a', borderRadius: 6 },
+              { label: 'لم يتم', data: noArr, backgroundColor: '#dc2626', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } }
+          }
+        }));
+      }
+    }
+
+    function buildAllItemsDetailedTableAndChartsHTML(allRecords, districts) {
+      const activeDistricts = districts.filter(dist => allRecords.some(r => (r.meta?.district || '') === dist));
+      const itemsStats = computeAllItemsStatsByDistrict(allRecords, activeDistricts);
+
+      const distHeaders = activeDistricts.map(d => `<th>${escapeHtmlAttr(d)} (%)</th>`).join('');
+      const matrixRows = itemsStats.map(it => {
+        const distCells = activeDistricts.map(d => {
+          const st = it.byDist[d];
+          if (!st || st.forms === 0 || st.pct === null) return '<td>-</td>';
+          const cls = st.pct >= 75 ? 'score-high' : (st.pct >= 70 ? 'score-mid' : 'score-low');
+          return `<td><span class="badge-score ${cls}">${st.pct.toFixed(1)}%</span></td>`;
+        }).join('');
+        const ovCls = it.overall.pct >= 75 ? 'score-high' : (it.overall.pct >= 70 ? 'score-mid' : 'score-low');
+        return `
+          <tr>
+            <td style="font-weight:800;">${it.num}</td>
+            <td>${escapeHtmlAttr(it.text)}</td>
+            ${distCells}
+            <td><span class="badge-score ${ovCls}">${it.overall.pct.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      let htmlOut = `
+        <div class="rep-section-banner">
+          <h3>📋 جدول النسب التفصيلية لكل بند (43 بند) حسب الإدارة الصحية</h3>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:700;">نسبة (تم %) لكل بند في كل إدارة</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table class="detail-pct-table">
+            <thead>
+              <tr>
+                <th style="width:5%;">م</th>
+                <th style="width:32%;">البند</th>
+                ${distHeaders}
+                <th style="width:10%;">الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>${matrixRows}</tbody>
+          </table>
+        </div>
+
+        <div class="rep-section-banner">
+          <h3>📊 رسم بياني مستقل لكل بند من الـ 43 بنداً (مقارنة نسب الإدارات %)</h3>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:700;">43 Chart مستقل لتوضيح أداء الإدارات في كل بند</span>
+        </div>
+      `;
+
+      DOMAINS.forEach((dom, dIdx) => {
+        const domItems = itemsStats.filter(x => x.domainIdx === dIdx);
+        const cardsHtml = domItems.map(it => `
+          <div class="item-chart-box">
+            <h4 class="item-chart-title">بند (${it.num}): ${escapeHtmlAttr(it.text)}</h4>
+            <div class="item-chart-canvas-wrap">
+              <canvas id="chart_single_${it.id}"></canvas>
+            </div>
+          </div>
+        `).join('');
+
+        htmlOut += `
+          <div class="item-charts-domain-block">
+            <div class="item-charts-domain-head">
+              <span>المحور ${dIdx + 1}: ${escapeHtmlAttr(dom.title)}</span>
+              <span style="font-size:0.8rem; opacity:0.9;">${domItems.length} بنود</span>
+            </div>
+            <div class="item-charts-grid">${cardsHtml}</div>
+          </div>
+        `;
+      });
+
+      return htmlOut;
+    }
+
+    function initEveryItemCharts(allRecords, districts) {
+      destroyReportCharts();
+      if (typeof Chart === 'undefined') return;
+      const activeDistricts = districts.filter(dist => allRecords.some(r => (r.meta?.district || '') === dist));
+      if (activeDistricts.length === 0) return;
+
+      if (window.Chart && Chart.defaults && Chart.defaults.font) {
+        Chart.defaults.font.family = "'Cairo', sans-serif";
+      }
+
+      const itemsStats = computeAllItemsStatsByDistrict(allRecords, activeDistricts);
+
+      itemsStats.forEach(it => {
+        const ctx = document.getElementById(`chart_single_${it.id}`)?.getContext('2d');
+        if (!ctx) return;
+
+        const values = activeDistricts.map(d => {
+          const st = it.byDist[d];
+          return (st && st.pct !== null) ? st.pct : 0;
+        });
+
+        reportChartInstances.push(makeChart(ctx, {
+          type: 'bar',
+          data: {
+            labels: activeDistricts,
+            datasets: [{
+              label: 'نسبة (تم %)',
+              data: values,
+              backgroundColor: values.map(v => v >= 75 ? '#16a34a' : (v >= 70 ? '#d97706' : '#dc2626')),
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { font: { size: 10 }, callback: v => v + '%' }
+              },
+              x: {
+                ticks: { font: { size: 10 }, maxRotation: 35, minRotation: 0 }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `نسبة (تم): ${ctx.parsed.y}%`
+                }
+              }
+            }
+          }
+        }));
+      });
+    }
+
+    function buildDistrictNoItemsHTML(records, districts) {
+      let htmlOut = '';
+      districts.forEach(dist => {
+        const dRecs = records.filter(r => (r.meta?.district || '') === dist);
+        if (dRecs.length === 0) return;
+
+        let districtTotalNo = 0;
+        const facBlocks = dRecs.map(r => {
+          const noItems = [];
+          let itemNumber = 0;
+          DOMAINS.forEach((dom, dIdx) => {
+            dom.items.forEach(it => {
+              itemNumber++;
+              if ((r.answers || {})[it.id] === 'لم يتم') {
+                noItems.push({
+                  num: itemNumber,
+                  domNum: dIdx + 1,
+                  domTitle: dom.title,
+                  text: it.text
+                });
+              }
+            });
+          });
+          districtTotalNo += noItems.length;
+
+          const listHtml = noItems.length > 0
+            ? `<ul class="no-item-list">${noItems.map(ni => `
+                <li>
+                  <strong>بند (${ni.num}):</strong> ${escapeHtmlAttr(ni.text)}
+                  <span class="no-item-dom">قسم ${ni.domNum}: ${escapeHtmlAttr(ni.domTitle)}</span>
+                </li>
+              `).join('')}</ul>`
+            : `<div style="font-size:0.84rem; color:var(--yes); font-weight:700;">✔ لا توجد بنود مسجلة كـ (لم يتم) في هذه المنشأة.</div>`;
+
+          return `
+            <div class="facility-no-box">
+              <div class="facility-no-title">
+                <span>🏢 ${escapeHtmlAttr(r.meta.facility || '-')} (${escapeHtmlAttr(r.meta.type || '-')}) — تاريخ: ${escapeHtmlAttr(r.meta.date || '-')}</span>
+                <span>عدد بنود (لم يتم): ${noItems.length}</span>
+              </div>
+              ${listHtml}
+            </div>
+          `;
+        }).join('');
+
+        htmlOut += `
+          <div class="district-report-card">
+            <div class="district-report-header">
+              <h3 class="district-report-title">❌ بنود (لم يتم) — إدارة: ${escapeHtmlAttr(dist)}</h3>
+              <div class="district-report-meta">
+                <span class="rep-chip">عدد الوحدات المسجلة: ${dRecs.length}</span>
+                <span class="rep-chip" style="background:#fee2e2; color:#991b1b; border-color:#fca5a5;">إجمالي (لم يتم): ${districtTotalNo}</span>
+              </div>
+            </div>
+            <div class="district-report-body">
+              ${facBlocks}
+            </div>
+          </div>
+        `;
+      });
+
+      return htmlOut || '<div style="text-align:center; padding:24px; color:var(--muted);">لا توجد بيانات مطابقة للتصفية المختارة.</div>';
+    }
+
+    function buildDistrictNegativesHTML(records, districts) {
+      let htmlOut = '';
+      districts.forEach(dist => {
+        const dRecs = records.filter(r => (r.meta?.district || '') === dist);
+        if (dRecs.length === 0) return;
+
+        const rows = [];
+        dRecs.forEach(r => {
+          const list = r.negativesRows || [];
+          list.forEach(item => {
+            const hasContent = (item.department && item.department.trim()) ||
+              (item.negatives && item.negatives.trim()) ||
+              (item.recommendation && item.recommendation.trim()) ||
+              item.photoData || item.afterPhotoData || item.resolved;
+            if (!hasContent) return;
+            const resBadge = item.resolved === 'نعم'
+              ? '<span class="badge-score score-high">نعم</span>'
+              : (item.resolved === 'لا' ? '<span class="badge-score score-low">لا</span>' : '-');
+            rows.push(`
+              <tr>
+                <td>${escapeHtmlAttr(r.meta.district || item.district || dist)}</td>
+                <td><strong>${escapeHtmlAttr(r.meta.facility || item.facility || '')}</strong></td>
+                <td>${escapeHtmlAttr(item.department || '-')}</td>
+                <td>${escapeHtmlAttr(item.negatives || '-')}</td>
+                <td style="text-align:center;">
+                  ${item.photoData
+                    ? `<img src="${resolvePhoto(item.photoData)}" class="rep-thumb" alt="صورة قبل" onclick="openImgModal('${item.photoData}')" title="اضغط للتكبير" />`
+                    : '<span style="color:var(--muted); font-size:0.78rem;">-</span>'}
+                </td>
+                <td>${escapeHtmlAttr(item.recommendation || '-')}</td>
+                <td style="text-align:center;">${resBadge}</td>
+                <td style="text-align:center;">
+                  ${item.afterPhotoData
+                    ? `<img src="${resolvePhoto(item.afterPhotoData)}" class="rep-thumb" alt="صورة بعد" onclick="openImgModal('${item.afterPhotoData}')" title="اضغط للتكبير" />`
+                    : '<span style="color:var(--muted); font-size:0.78rem;">-</span>'}
+                </td>
+              </tr>
+            `);
+          });
+        });
+
+        const tbodyHtml = rows.length > 0
+          ? rows.join('')
+          : '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">لا توجد سلبيات مرصودة مسجلة لهذه الإدارة</td></tr>';
+
+        htmlOut += `
+          <div class="district-report-card">
+            <div class="district-report-header">
+              <h3 class="district-report-title">📌 أبرز السلبيات والتوصيات — إدارة: ${escapeHtmlAttr(dist)}</h3>
+              <div class="district-report-meta">
+                <span class="rep-chip">عدد الوحدات المسجلة: ${dRecs.length}</span>
+                <span class="rep-chip">عدد السلبيات المرصودة: ${rows.length}</span>
+              </div>
+            </div>
+            <div class="district-report-body">
+              <div class="table-wrap">
+                <table class="neg-table rep-neg-table">
+                  <thead>
+                    <tr>
+                      <th style="width:10%;">الإدارة</th>
+                      <th style="width:12%;">الوحدة</th>
+                      <th style="width:15%;">القسم</th>
+                      <th style="width:20%;">السلبيات</th>
+                      <th style="width:9%;">صورة قبل</th>
+                      <th style="width:17%;">التوصية / الإجراء المتخذ</th>
+                      <th style="width:8%;">هل تم التلافي؟</th>
+                      <th style="width:9%;">صورة بعد</th>
+                    </tr>
+                  </thead>
+                  <tbody>${tbodyHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      return htmlOut || '<div style="text-align:center; padding:24px; color:var(--muted);">لا توجد بيانات مطابقة للتصفية المختارة.</div>';
+    }
+
+    function exportReportsSummaryCSV() {
+      const records = getFilteredRecordsForReports();
+      const districts = getTargetDistricts();
+      if (records.length === 0) {
+        showToast('⚠️ لا توجد بيانات للتصدير');
+        return;
+      }
+      const headers = ['الإدارة', 'عدد الاستمارات', 'القسم', 'تم', 'لم يتم', 'NA', 'نسبة القسم (تم %)'];
+      const escapeCSV = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [];
+      districts.forEach(dist => {
+        const dRecs = records.filter(r => (r.meta?.district || '') === dist);
+        if (dRecs.length === 0) return;
+        DOMAINS.forEach((dom, dIdx) => {
+          let dYes = 0, dNo = 0, dNa = 0;
+          dRecs.forEach(r => {
+            dom.items.forEach(it => {
+              const v = (r.answers || {})[it.id];
+              if (v === 'تم') dYes++;
+              else if (v === 'لم يتم') dNo++;
+              else if (v === 'NA' && it.allowNA) dNa++;
+            });
+          });
+          const denom = (dRecs.length * dom.items.length) - dNa;
+          const pct = denom > 0 ? ((dYes / denom) * 100).toFixed(2) + '%' : '0.00%';
+          rows.push([dist, dRecs.length, `${dIdx + 1}- ${dom.title}`, dYes, dNo, dNa, pct].map(escapeCSV).join(','));
+        });
+      });
+      const csv = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\n');
+      downloadCSV(csv, `تقييم_الإدارات_ال8_أقسام_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('📥 تم تصدير تقييم الإدارات');
+    }
+
+    function exportNoItemsCSV() {
+      const records = getFilteredRecordsForReports();
+      const districts = getTargetDistricts();
+      if (records.length === 0) {
+        showToast('⚠️ لا توجد بيانات للتصدير');
+        return;
+      }
+      const headers = ['الإدارة', 'الوحدة', 'النوع', 'التاريخ', 'رقم البند', 'القسم', 'البند الذي لم يتم'];
+      const escapeCSV = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [];
+      districts.forEach(dist => {
+        const dRecs = records.filter(r => (r.meta?.district || '') === dist);
+        dRecs.forEach(r => {
+          let num = 0;
+          DOMAINS.forEach((dom, dIdx) => {
+            dom.items.forEach(it => {
+              num++;
+              if ((r.answers || {})[it.id] === 'لم يتم') {
+                rows.push([
+                  dist,
+                  r.meta.facility || '',
+                  r.meta.type || '',
+                  r.meta.date || '',
+                  num,
+                  `${dIdx + 1}- ${dom.title}`,
+                  it.text
+                ].map(escapeCSV).join(','));
+              }
+            });
+          });
+        });
+      });
+      if (rows.length === 0) {
+        showToast('⚠️ لا توجد بنود (لم يتم) مسجلة');
+        return;
+      }
+      const csv = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\n');
+      downloadCSV(csv, `البنود_التي_لم_تتم_حسب_الإدارة_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('📥 تم تصدير البنود التي لم يتم');
+    }
+
+    function applyTabSwitch(tab) {
+      const isForm = tab === 'form';
+      const isRecords = tab === 'records';
+      const isReports = tab === 'reports';
+      document.getElementById('formView').classList.toggle('hidden', !isForm);
+      document.getElementById('recordsView').classList.toggle('hidden', !isRecords);
+      document.getElementById('reportsView').classList.toggle('hidden', !isReports);
+      document.getElementById('stickyBar').classList.toggle('hidden', !isForm);
+      document.getElementById('tabFormBtn').classList.toggle('active', isForm);
+      document.getElementById('tabRecordsBtn').classList.toggle('active', isRecords);
+      document.getElementById('tabReportsBtn').classList.toggle('active', isReports);
+      if (isRecords) renderRecords();
+      if (isReports) renderReports();
+    }
+
+    function switchTab(tab) {
+      if ((tab === 'records' || tab === 'reports') && !isSupervisorUnlocked) {
+        openSupervisorPinModal(tab);
+        return;
+      }
+      applyTabSwitch(tab);
+    }
+
+    ['f_serial','f_gov','f_district','f_facility','f_type','f_date','f_evaluator','f_notes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', saveDraft);
+    });
+
+    const pinInputEl = document.getElementById('supervisorPinInput');
+    if (pinInputEl) {
+      pinInputEl.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+        document.getElementById('supervisorPinError').style.display = 'none';
+      });
+      pinInputEl.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          verifySupervisorPin();
+        } else if (e.key === 'Escape') {
+          closeSupervisorPinModal();
+        }
+      });
+    }
+
+    (async function initApp() {
+      try {
+        photoDB = await Promise.race([openPhotoDB(), new Promise(r => setTimeout(() => r(null), 2500))]);
+        if (photoDB) {
+          await loadAllPhotos();
+          await migrateAndCleanPhotos();
+        }
+      } catch (e) { console.warn('photo store unavailable', e); }
+      loadDraft();
+      renderDomains();
+      renderNegatives();
+
+    // ===== Google Sheets Cloud Sync Configuration =====
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNVCk6Rh6xF7MRvVCwDV7tKHW9lEESCXkuIze-1fGFfeMWAlJVdsEp1MRCyLMBSv8/exec";
+    const PENDING_QUEUE_KEY = "eval40_pending_sync_v1";
+    let isSyncing = false;
+    let lastSyncSuccess = false;
+
+    function setSyncUI(state, text) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncStatusText');
+      if (!dot || !txt) return;
+      dot.className = 'sync-dot ' + state;
+      const q = getPendingQueue();
+      const pendingCount = q.saves.length + q.deletes.length;
+      txt.innerHTML = text + (pendingCount > 0 ? `<span class="pending-badge" title="سجلات في انتظار الرفع">${pendingCount}</span>` : '');
+    }
+
+    function getPendingQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || '{}');
+        return {
+          saves: Array.isArray(q.saves) ? q.saves : [],
+          deletes: Array.isArray(q.deletes) ? q.deletes : []
+        };
+      } catch (e) {
+        return { saves: [], deletes: [] };
+      }
+    }
+
+    function savePendingQueue(q) {
+      try {
+        localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(q));
+      } catch (e) {}
+    }
+
+    function enqueueSave(rec) {
+      const q = getPendingQueue();
+      const exportable = recordForExport(rec);
+      const idx = q.saves.findIndex(x => String(x.id) === String(exportable.id));
+      if (idx >= 0) q.saves[idx] = exportable;
+      else q.saves.push(exportable);
+      q.deletes = q.deletes.filter(id => String(id) !== String(exportable.id));
+      savePendingQueue(q);
+    }
+
+    function enqueueDelete(id) {
+      const q = getPendingQueue();
+      q.saves = q.saves.filter(x => String(x.id) !== String(id));
+      if (!q.deletes.includes(String(id))) q.deletes.push(String(id));
+      savePendingQueue(q);
+    }
+
+    async function pushRecordToCloud(rec) {
+      const exportable = recordForExport(rec);
+      const resp = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'save', record: exportable })
+      });
+      const data = await resp.json();
+      if (data.status !== 'success') throw new Error(data.message || 'Save failed');
+      return data.record || exportable;
+    }
+
+    async function deleteRecordFromCloud(id) {
+      const resp = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'delete', id: String(id) })
+      });
+      const data = await resp.json();
+      if (data.status !== 'success') throw new Error(data.message || 'Delete failed');
+      return true;
+    }
+
+    async function flushPendingQueue() {
+      const q = getPendingQueue();
+      if (q.saves.length === 0 && q.deletes.length === 0) return;
+
+      const remainingSaves = [];
+      for (const rec of q.saves) {
+        try {
+          const savedRec = await pushRecordToCloud(rec);
+          // Update local record with server-assigned serial & Drive URLs
+          const localRecs = getRecords();
+          const idx = localRecs.findIndex(r => String(r.id) === String(savedRec.id));
+          if (idx >= 0) {
+            localRecs[idx] = savedRec;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(localRecs)); } catch (e) {}
+          }
+        } catch (e) {
+          remainingSaves.push(rec);
+        }
+      }
+
+      const remainingDeletes = [];
+      for (const delId of q.deletes) {
+        try {
+          await deleteRecordFromCloud(delId);
+        } catch (e) {
+          remainingDeletes.push(delId);
+        }
+      }
+
+      savePendingQueue({ saves: remainingSaves, deletes: remainingDeletes });
+    }
+
+    async function syncWithCloud(manual = false) {
+      if (isSyncing) return;
+      isSyncing = true;
+      setSyncUI('syncing', 'جاري المزامنة...');
+
+      try {
+        // 1. Upload any offline queued saves/deletes first
+        await flushPendingQueue();
+
+        // 2. Fetch all records from Google Sheets
+        const resp = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
+        const data = await resp.json();
+        if (data.status !== 'success' || !Array.isArray(data.records)) {
+          throw new Error(data.message || 'Invalid response');
+        }
+
+        const q = getPendingQueue();
+        const pendingDeleteIds = new Set(q.deletes.map(String));
+        const pendingSaveMap = new Map(q.saves.map(r => [String(r.id), r]));
+
+        // Merge cloud records with any unsynced local records
+        const mergedMap = new Map();
+        data.records.forEach(r => {
+          if (!r || r.id == null) return;
+          const idStr = String(r.id);
+          if (pendingDeleteIds.has(idStr)) return;
+          r.answers = sanitizeAnswers(r.answers || {});
+          r.score = computeScore(r.answers);
+          mergedMap.set(idStr, r);
+        });
+
+        // Keep local records that haven't been pushed yet
+        getRecords().forEach(lr => {
+          const idStr = String(lr.id);
+          if (pendingDeleteIds.has(idStr)) return;
+          if (pendingSaveMap.has(idStr) || !mergedMap.has(idStr)) {
+            // Only keep if it's in pending queue (not deleted on another device)
+            if (pendingSaveMap.has(idStr)) {
+              mergedMap.set(idStr, pendingSaveMap.get(idStr));
+            }
+          }
+        });
+
+        const mergedList = Array.from(mergedMap.values());
+        mergedList.sort((a, b) => {
+          const sa = parseInt(a.meta?.serial, 10) || 0;
+          const sb = parseInt(b.meta?.serial, 10) || 0;
+          return sb - sa;
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedList));
+        } catch (e) {
+          console.warn('LocalStorage quota warning during sync', e);
+        }
+
+        // Update next serial in form if creating a new form
+        if (!editingRecordId) {
+          const serEl = document.getElementById('f_serial');
+          if (serEl) serEl.value = getNextSerial();
+        }
+
+        renderRecords();
+        if (!document.getElementById('reportsView').classList.contains('hidden')) {
+          renderReports();
+        }
+
+        lastSyncSuccess = true;
+        const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        setSyncUI('online', `متصل (${timeStr})`);
+        if (manual) showToast('✅ تم تحديث البيانات ومزامنتها مع Google Sheets');
+      } catch (err) {
+        console.warn('Sync error:', err);
+        setSyncUI('offline', 'غير متصل (حفظ محلي)');
+        if (manual) showToast('⚠️ تعذر الاتصال بالسحابة حالياً، البيانات محفوظة محلياً');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+      updateStats();
+      renderRecords();
+      updateLockIcons();
+      syncWithCloud(false);
+      setInterval(() => {
+        if (document.visibilityState === 'visible') syncWithCloud(false);
+      }, 30000);
+      window.addEventListener('online', () => syncWithCloud(false));
+    })();
+  </script>
+</body>
+</html>
